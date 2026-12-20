@@ -4,8 +4,7 @@ const router = useRouter()
 const { clear, user } = useUserSession()
 const { data: site } = await useSiteData()
 
-const sidebarOpen = ref(false)
-const isFullHeight = computed(() => Boolean(route.meta.fullHeight))
+const sidebarOpen = useState('admin-sidebar-open', () => false)
 
 const menu = [
   { label: '概览', to: '/admin', icon: 'ri:dashboard-line', exact: true },
@@ -39,61 +38,40 @@ async function handleLogout() {
 
 <template>
   <div
-    class="relative flex bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100"
-    :class="isFullHeight ? 'min-h-screen lg:h-screen lg:overflow-hidden' : 'min-h-screen'"
+    class="relative flex h-screen overflow-hidden bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100"
   >
-    <CommonGridBackground />
-
-    <!-- 移动端顶栏 -->
-    <div
-      class="fixed top-0 inset-x-0 z-40 flex items-center justify-between h-14 px-4 border-b border-dashed border-neutral-300 dark:border-neutral-800 bg-white/85 dark:bg-neutral-950/85 backdrop-blur-xl lg:hidden"
-    >
-      <button
-        type="button"
-        class="inline-flex items-center justify-center size-9 rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 cursor-pointer"
-        aria-label="切换菜单"
-        @click="sidebarOpen = !sidebarOpen"
-      >
-        <Icon :name="sidebarOpen ? 'ri:close-line' : 'ri:menu-3-line'" class="size-5" />
-      </button>
-      <NuxtLink to="/admin" class="font-semibold text-sm">
-        {{ site?.settings.siteName || 'Blog' }} · 后台
-      </NuxtLink>
-      <CommonThemeToggle />
-    </div>
-
-    <!-- 移动端遮罩 -->
+    <!-- 移动端侧边栏遮罩 -->
     <div
       v-if="sidebarOpen"
-      class="fixed inset-0 z-40 bg-white/80 dark:bg-neutral-950/80 backdrop-blur-sm lg:hidden"
+      class="fixed inset-0 z-40 bg-black/20 dark:bg-black/50 backdrop-blur-[2px] lg:hidden"
       @click="sidebarOpen = false"
     />
 
-    <!-- 左侧虚线极简侧边栏 -->
+    <!-- 左侧虚线极简侧边栏（桌面端永远固定不动，顶栏高度 h-14 与所有工作区顶栏像素对齐） -->
     <aside
-      class="fixed lg:sticky top-0 left-0 z-50 flex flex-col flex-shrink-0 w-60 h-screen border-r border-dashed border-neutral-300 dark:border-neutral-800 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-xl transition-transform duration-200 lg:translate-x-0"
+      class="fixed lg:static top-0 left-0 z-50 flex flex-col flex-shrink-0 w-60 h-screen border-r border-dashed border-neutral-300 dark:border-neutral-800 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-xl transition-transform duration-200 lg:translate-x-0"
       :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
     >
       <div
-        class="flex items-center justify-between h-16 px-5 border-b border-dashed border-neutral-200 dark:border-neutral-800"
+        class="flex items-center justify-between h-14 px-5 border-b border-dashed border-neutral-300 dark:border-neutral-800 flex-shrink-0"
       >
-        <NuxtLink to="/admin" class="flex items-center gap-2 font-semibold text-sm">
+        <NuxtLink to="/admin" class="flex items-center gap-2 font-semibold text-sm min-w-0">
           <span
-            class="inline-flex items-center justify-center size-7 rounded-lg border border-dashed border-neutral-400 dark:border-neutral-600"
+            class="inline-flex items-center justify-center size-7 rounded-lg border border-dashed border-neutral-400 dark:border-neutral-600 flex-shrink-0"
           >
             <Icon name="ri:terminal-box-line" class="size-4" />
           </span>
           <span class="truncate">{{ site?.settings.siteName || 'Maltese' }}</span>
         </NuxtLink>
         <span
-          class="text-[10px] uppercase tracking-widest px-1.5 py-0.5 rounded-full border border-dashed border-neutral-300 dark:border-neutral-700 text-neutral-500"
+          class="text-[10px] uppercase tracking-widest px-1.5 py-0.5 rounded-full border border-dashed border-neutral-300 dark:border-neutral-700 text-neutral-500 flex-shrink-0"
         >
           Admin
         </span>
       </div>
 
       <!-- 快速写作按钮 -->
-      <div class="px-4 pt-4 pb-2">
+      <div class="px-4 pt-4 pb-2 flex-shrink-0">
         <NuxtLink
           to="/admin/posts/new"
           class="flex items-center justify-center gap-1.5 w-full px-4 py-2 text-xs font-semibold duration-300 ease-out border rounded-full bg-neutral-900 dark:bg-white dark:text-neutral-900 text-neutral-100 border-neutral-900 dark:border-white hover:bg-white dark:hover:bg-black dark:hover:text-white hover:text-neutral-900"
@@ -104,7 +82,7 @@ async function handleLogout() {
       </div>
 
       <!-- 导航菜单 -->
-      <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-1">
+      <nav class="flex-1 overflow-y-auto thin-scrollbar px-3 py-3 space-y-1">
         <NuxtLink
           v-for="item in menu"
           :key="item.to"
@@ -122,7 +100,9 @@ async function handleLogout() {
       </nav>
 
       <!-- 底部操作 -->
-      <div class="p-4 border-t border-dashed border-neutral-200 dark:border-neutral-800 space-y-3">
+      <div
+        class="p-4 border-t border-dashed border-neutral-200 dark:border-neutral-800 space-y-3 flex-shrink-0"
+      >
         <div
           class="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400 px-1"
         >
@@ -149,24 +129,9 @@ async function handleLogout() {
       </div>
     </aside>
 
-    <!-- 主内容区 -->
-    <main
-      class="flex-1 min-w-0"
-      :class="
-        isFullHeight
-          ? 'flex flex-col pt-14 lg:pt-0 lg:h-screen lg:overflow-hidden'
-          : 'pt-18 lg:pt-8 pb-16 px-5 sm:px-8 lg:px-10'
-      "
-    >
-      <div
-        :class="
-          isFullHeight
-            ? 'w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-4 lg:py-5 flex-1 min-h-0 flex flex-col'
-            : 'max-w-5xl mx-auto'
-        "
-      >
-        <slot />
-      </div>
+    <!-- 右侧主工作区容器（由每个页面通过 AdminWorkspace 提供统一 h-14 顶栏 + 独立滚动内容区） -->
+    <main class="flex-1 min-w-0 h-screen flex flex-col overflow-hidden">
+      <slot />
     </main>
   </div>
 </template>

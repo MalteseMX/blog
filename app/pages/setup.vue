@@ -48,7 +48,11 @@ async function onSubmit() {
     <div class="w-full max-w-md">
       <div class="flex items-center justify-between mb-6">
         <div class="flex items-center gap-2 font-semibold text-base">
-          <Icon name="ri:sparkling-2-line" class="size-5" />
+          <span
+            class="inline-flex items-center justify-center size-7 rounded-lg border border-dashed border-neutral-400 dark:border-neutral-600"
+          >
+            <Icon name="ri:terminal-box-line" class="size-4" />
+          </span>
           <span>初始化你的博客</span>
         </div>
         <CommonThemeToggle />

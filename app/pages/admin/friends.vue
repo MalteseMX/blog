@@ -65,15 +65,10 @@ async function removeFriend(f: FriendItem) {
 </script>
 
 <template>
-  <div class="space-y-8">
-    <div>
-      <h1 class="text-2xl font-bold tracking-tight">友邻管理</h1>
-      <p class="mt-1 text-sm text-neutral-500">管理你的友情链接卡片</p>
-    </div>
-
+  <AdminWorkspace title="友邻管理" description="管理你的友情链接卡片">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <form
-        class="lg:col-span-5 lg:sticky lg:top-8 p-5 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-white/85 dark:bg-neutral-950/85 space-y-4"
+        class="lg:col-span-5 lg:sticky lg:top-0 admin-card p-5 space-y-4"
         @submit.prevent="saveFriend"
       >
         <div class="flex items-center justify-between">
@@ -81,32 +76,26 @@ async function removeFriend(f: FriendItem) {
           <button
             v-if="editingId"
             type="button"
-            class="text-xs text-neutral-500 cursor-pointer"
+            class="text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
             @click="resetForm"
           >
             取消编辑
           </button>
         </div>
 
-        <input
-          v-model="form.name"
-          type="text"
-          required
-          placeholder="名称 *"
-          class="w-full px-3.5 py-2 text-sm rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-transparent outline-none focus:border-neutral-500"
-        />
+        <input v-model="form.name" type="text" required placeholder="名称 *" class="admin-input" />
         <input
           v-model="form.url"
           type="url"
           required
           placeholder="博客链接 https://... *"
-          class="w-full px-3.5 py-2 text-sm rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-transparent outline-none focus:border-neutral-500"
+          class="admin-input"
         />
         <input
           v-model="form.description"
           type="text"
           placeholder="一句话简介"
-          class="w-full px-3.5 py-2 text-sm rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-transparent outline-none focus:border-neutral-500"
+          class="admin-input"
         />
 
         <div class="space-y-1.5">
@@ -115,10 +104,7 @@ async function removeFriend(f: FriendItem) {
         </div>
 
         <div class="flex items-center justify-between text-xs">
-          <select
-            v-model="form.status"
-            class="px-3 py-1.5 rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950"
-          >
+          <select v-model="form.status" class="admin-input-sm !w-auto bg-white dark:bg-neutral-950">
             <option value="active">前台展示</option>
             <option value="hidden">隐藏</option>
           </select>
@@ -127,18 +113,14 @@ async function removeFriend(f: FriendItem) {
             <input
               v-model.number="form.sortOrder"
               type="number"
-              class="w-16 px-2 py-1 rounded-lg border border-dashed border-neutral-300 dark:border-neutral-700 bg-transparent text-center"
+              class="admin-input-sm !w-16 text-center"
             />
           </label>
         </div>
 
         <p v-if="errorMsg" class="text-xs text-red-500">{{ errorMsg }}</p>
 
-        <button
-          type="submit"
-          :disabled="saving"
-          class="w-full px-4 py-2 text-xs font-semibold rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 cursor-pointer disabled:opacity-50"
-        >
+        <button type="submit" :disabled="saving" class="admin-btn-primary w-full !h-9">
           {{ saving ? '保存中...' : editingId ? '保存修改' : '添加友邻' }}
         </button>
       </form>
@@ -147,7 +129,7 @@ async function removeFriend(f: FriendItem) {
         <div
           v-for="f in data?.friends || []"
           :key="f.id"
-          class="p-4 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-white/85 dark:bg-neutral-950/85 flex items-center gap-4"
+          class="admin-card p-4 flex items-center gap-4"
         >
           <img
             v-if="f.avatarUrl"
@@ -168,23 +150,21 @@ async function removeFriend(f: FriendItem) {
               <span
                 v-if="f.status === 'hidden'"
                 class="px-1.5 py-0.5 text-[10px] rounded-full border border-dashed border-neutral-400 text-neutral-500"
-                >隐藏</span
               >
+                隐藏
+              </span>
             </div>
             <p class="text-xs text-neutral-500 truncate">{{ f.description || f.url }}</p>
           </div>
 
           <div class="flex items-center gap-1.5">
-            <button
-              type="button"
-              class="p-1.5 rounded-lg border border-dashed border-neutral-300 dark:border-neutral-700 hover:border-neutral-600 cursor-pointer"
-              @click="editFriend(f)"
-            >
+            <button type="button" class="admin-btn-icon" title="编辑友邻" @click="editFriend(f)">
               <Icon name="ri:edit-line" class="size-3.5" />
             </button>
             <button
               type="button"
-              class="p-1.5 rounded-lg border border-dashed border-neutral-300 dark:border-neutral-700 text-neutral-500 hover:border-red-400 hover:text-red-500 cursor-pointer"
+              class="admin-btn-icon hover:!border-red-400 hover:!text-red-500"
+              title="删除友邻"
               @click="removeFriend(f)"
             >
               <Icon name="ri:delete-bin-6-line" class="size-3.5" />
@@ -194,11 +174,11 @@ async function removeFriend(f: FriendItem) {
 
         <div
           v-if="!data?.friends?.length"
-          class="p-10 text-center text-xs rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700 text-neutral-400"
+          class="admin-card p-10 text-center text-xs text-neutral-400"
         >
           暂无友邻
         </div>
       </div>
     </div>
-  </div>
+  </AdminWorkspace>
 </template>

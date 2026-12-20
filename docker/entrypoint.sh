@@ -1,8 +1,11 @@
 #!/bin/sh
 set -e
 
+SCRIPT_DIR="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+APP_DIR="$(dirname -- "$SCRIPT_DIR")"
+
 if [ -n "$DATABASE_URL" ]; then
-  node /app/docker/migrate.mjs
+  node "$APP_DIR/docker/migrate.mjs"
 fi
 
-exec node /app/.output/server/index.mjs
+exec node "$APP_DIR/.output/server/index.mjs"

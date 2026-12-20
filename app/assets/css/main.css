@@ -156,12 +156,345 @@
   background-color: rgba(115, 115, 115, 0.65);
 }
 
-.prose pre.shiki {
+/* ==========================================================================
+   全站统一文章排版系统（前台文章正文 .blog-prose 与后台 Vditor 编辑器共用同一套样式）
+   ========================================================================== */
+:root {
+  --prose-body: #3f3f46;
+  --prose-heading: #171717;
+  --prose-muted: #525252;
+  --prose-border: #e5e5e5;
+  --prose-dashed: #d4d4d4;
+  --prose-inline-code-bg: #f5f5f5;
+  --prose-table-head-bg: #fafafa;
+  --code-bg: #fafafa;
+  --code-border: #e5e5e5;
+  --code-text: #393a34;
+}
+
+.dark {
+  --prose-body: #d4d4d8;
+  --prose-heading: #fafafa;
+  --prose-muted: #a3a3a3;
+  --prose-border: #262626;
+  --prose-dashed: #404040;
+  --prose-inline-code-bg: rgba(38, 38, 38, 0.85);
+  --prose-table-head-bg: #171717;
+  --code-bg: #121212;
+  --code-border: #262626;
+  --code-text: #dbd7ca;
+}
+
+.blog-prose,
+.vditor-blog-shell .vditor-ir pre.vditor-reset,
+.vditor-blog-shell .vditor-wysiwyg pre.vditor-reset,
+.vditor-blog-shell .vditor-preview .vditor-reset {
+  font-family: inherit !important;
+  font-size: 1rem !important;
+  line-height: 1.8 !important;
+  color: var(--prose-body) !important;
+}
+
+@media (min-width: 1024px) {
+  .blog-prose,
+  .vditor-blog-shell .vditor-ir pre.vditor-reset,
+  .vditor-blog-shell .vditor-wysiwyg pre.vditor-reset,
+  .vditor-blog-shell .vditor-preview .vditor-reset {
+    font-size: 1.0625rem !important;
+    line-height: 1.85 !important;
+  }
+}
+
+.blog-prose h1,
+.blog-prose h2,
+.blog-prose h3,
+.blog-prose h4,
+.vditor-blog-shell .vditor-reset h1,
+.vditor-blog-shell .vditor-reset h2,
+.vditor-blog-shell .vditor-reset h3,
+.vditor-blog-shell .vditor-reset h4 {
+  border-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--prose-heading) !important;
+  scroll-margin-top: 6rem;
+}
+
+.blog-prose h1,
+.vditor-blog-shell .vditor-reset h1 {
+  font-size: 1.875rem !important;
+  line-height: 1.3 !important;
+  margin-top: 2rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.blog-prose h2,
+.vditor-blog-shell .vditor-reset h2 {
+  font-size: 1.5rem !important;
+  line-height: 1.35 !important;
+  margin-top: 2.25rem !important;
+  margin-bottom: 0.9rem !important;
+}
+
+.blog-prose h3,
+.vditor-blog-shell .vditor-reset h3 {
+  font-size: 1.25rem !important;
+  line-height: 1.45 !important;
+  margin-top: 1.75rem !important;
+  margin-bottom: 0.65rem !important;
+}
+
+.blog-prose h4,
+.vditor-blog-shell .vditor-reset h4 {
+  font-size: 1.0625rem !important;
+  line-height: 1.5 !important;
+  margin-top: 1.4rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.blog-prose p,
+.vditor-blog-shell .vditor-reset p {
+  margin-top: 1.15em !important;
+  margin-bottom: 1.15em !important;
+}
+
+.blog-prose strong,
+.vditor-blog-shell .vditor-reset strong {
+  font-weight: 700 !important;
+  color: var(--prose-heading) !important;
+}
+
+.blog-prose a,
+.vditor-blog-shell .vditor-reset a,
+.vditor-blog-shell .vditor-ir__link {
+  color: inherit !important;
+  font-weight: 400 !important;
+  text-decoration: underline !important;
+  text-decoration-style: dashed !important;
+  text-decoration-color: var(--prose-dashed) !important;
+  text-underline-offset: 4px !important;
+}
+
+.blog-prose ul,
+.vditor-blog-shell .vditor-reset ul {
+  list-style-type: disc !important;
+  padding-left: 1.5rem !important;
+  margin: 1rem 0 !important;
+}
+
+.blog-prose ol,
+.vditor-blog-shell .vditor-reset ol {
+  list-style-type: decimal !important;
+  padding-left: 1.5rem !important;
+  margin: 1rem 0 !important;
+}
+
+.blog-prose li,
+.vditor-blog-shell .vditor-reset li {
+  margin: 0.35em 0 !important;
+}
+
+.blog-prose blockquote,
+.vditor-blog-shell .vditor-reset blockquote {
+  margin: 1.4rem 0 !important;
+  padding: 0.2rem 0 0.2rem 1rem !important;
+  border-left: 3px solid var(--prose-dashed) !important;
+  color: var(--prose-muted) !important;
+  font-style: normal !important;
+}
+
+.blog-prose blockquote p,
+.vditor-blog-shell .vditor-reset blockquote p {
+  margin: 0.4em 0 !important;
+}
+
+.blog-prose hr,
+.vditor-blog-shell .vditor-reset hr {
+  height: 0 !important;
+  margin: 2rem 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px dashed var(--prose-dashed) !important;
+}
+
+.blog-prose img,
+.blog-prose video,
+.vditor-blog-shell .vditor-reset img,
+.vditor-blog-shell .vditor-reset video {
+  border-radius: 14px !important;
+  max-width: 100%;
+  margin: 1.25rem 0;
+}
+
+.blog-prose img,
+.vditor-blog-shell .vditor-reset img {
+  cursor: zoom-in;
+}
+
+.blog-prose :not(pre) > code,
+.vditor-blog-shell .vditor-reset :not(pre) > code {
+  padding: 0.125rem 0.375rem !important;
+  border-radius: 0.375rem !important;
+  background-color: var(--prose-inline-code-bg) !important;
+  color: var(--prose-heading) !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-weight: 500 !important;
+  font-size: 0.875em !important;
+}
+
+.blog-prose table,
+.vditor-blog-shell .vditor-reset table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  border-collapse: collapse !important;
+  margin: 1.5rem 0 !important;
+  font-size: 0.925rem;
+}
+
+.blog-prose table tr,
+.vditor-blog-shell .vditor-reset table tr {
+  background-color: transparent !important;
+  border-top: 1px solid var(--prose-border) !important;
+}
+
+.blog-prose table th,
+.blog-prose table td,
+.vditor-blog-shell .vditor-reset table th,
+.vditor-blog-shell .vditor-reset table td {
+  border: 1px solid var(--prose-border) !important;
+  padding: 0.55rem 0.85rem !important;
+  text-align: left;
+}
+
+.blog-prose table th,
+.vditor-blog-shell .vditor-reset table th {
+  background-color: var(--prose-table-head-bg) !important;
+  font-weight: 600 !important;
+  color: var(--prose-heading) !important;
+}
+
+/* ==========================================================================
+   前台 Shiki & 编辑器 Vditor 统一极简双主题代码块（无标题栏，明暗自动切换）
+   ========================================================================== */
+.code-block-wrapper {
+  position: relative;
+  margin: 1.5rem 0;
   border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--code-border);
+  background-color: var(--code-bg);
+}
+
+.code-block-lang,
+.code-copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.65rem;
+  z-index: 10;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  user-select: none;
+  transition:
+    opacity 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.code-block-lang {
+  padding: 0.15rem 0.35rem;
+  color: #a3a3a3;
+  pointer-events: none;
+}
+
+.dark .code-block-lang {
+  color: #737373;
+}
+
+.code-block-wrapper:hover .code-block-lang {
+  opacity: 0;
+}
+
+.code-copy-btn {
+  opacity: 0;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.375rem;
+  color: #737373;
+  background-color: rgba(250, 250, 250, 0.9);
+  border: 1px dashed #d4d4d4;
+  cursor: pointer;
+}
+
+.dark .code-copy-btn {
+  color: #a3a3a3;
+  background-color: rgba(18, 18, 18, 0.9);
+  border-color: #404040;
+}
+
+.code-block-wrapper:hover .code-copy-btn,
+.code-copy-btn:focus-visible,
+.code-copy-btn[data-copied='true'] {
+  opacity: 1;
+}
+
+.code-copy-btn:hover {
+  color: #171717;
+  border-color: #737373;
+}
+
+.dark .code-copy-btn:hover {
+  color: #ffffff;
+  border-color: #737373;
+}
+
+.code-copy-btn[data-copied='true'] {
+  color: #059669;
+  border-color: rgba(5, 150, 105, 0.45);
+}
+
+.dark .code-copy-btn[data-copied='true'] {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.code-block-wrapper pre.shiki,
+.blog-prose pre.shiki,
+.prose pre.shiki {
+  margin: 0 !important;
+  border-radius: 0 !important;
   padding: 1rem 1.25rem;
   overflow-x: auto;
-  font-size: 0.875em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875rem;
   line-height: 1.7;
+  background-color: transparent !important;
+  color: var(--shiki-light, var(--code-text));
+  scrollbar-width: thin;
+  scrollbar-color: rgba(163, 163, 163, 0.35) transparent;
+}
+
+.blog-prose > pre.shiki,
+.prose > pre.shiki {
+  margin: 1.5rem 0 !important;
+  border-radius: 0.75rem !important;
+  border: 1px solid var(--code-border);
+  background-color: var(--code-bg) !important;
+}
+
+.dark .code-block-wrapper pre.shiki,
+.dark .blog-prose pre.shiki,
+.dark .prose pre.shiki {
+  color: var(--shiki-dark, var(--code-text));
+}
+
+.shiki span {
+  color: var(--shiki-light);
+}
+
+.dark .shiki span {
+  color: var(--shiki-dark);
 }
 
 .prose :not(pre) > code {
@@ -173,36 +506,297 @@
   content: none;
 }
 
-/* TipTap 可视化编辑器样式 */
-.tiptap-editor,
-.tiptap-editor > div {
-  height: 100%;
+/* 评论区或非 Shiki 代码块同样保持一致的明暗双主题极简风 */
+.prose pre:not(.shiki) {
+  border-radius: 0.75rem;
+  border: 1px solid var(--code-border);
+  background-color: var(--code-bg);
+  color: var(--code-text);
+  padding: 0.875rem 1.125rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  overflow-x: auto;
 }
 
-.tiptap-editor .ProseMirror {
-  outline: none;
-  min-height: 100%;
+/* 管理后台统一极简虚线设计令牌（全工作区卡片、输入框、按钮、筛选标签一套规范） */
+.admin-card {
+  @apply rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-800 bg-white dark:bg-neutral-950;
 }
 
-.tiptap-editor .ProseMirror p.is-editor-empty:first-child::before {
-  content: attr(data-placeholder);
-  float: left;
-  height: 0;
+.admin-input {
+  @apply w-full px-3.5 py-2 text-sm rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-transparent text-neutral-900 dark:text-neutral-100 outline-none focus:border-neutral-600 dark:focus:border-neutral-400 transition-colors;
+}
+
+.admin-input-sm {
+  @apply w-full px-3 py-1.5 text-xs rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-transparent text-neutral-900 dark:text-neutral-100 outline-none focus:border-neutral-600 dark:focus:border-neutral-400 transition-colors;
+}
+
+.admin-btn-primary {
+  @apply inline-flex items-center justify-center gap-1.5 h-8 px-4 text-xs font-semibold rounded-full border border-neutral-900 dark:border-white bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-white hover:text-neutral-900 dark:hover:bg-neutral-950 dark:hover:text-white transition-colors cursor-pointer disabled:opacity-50;
+}
+
+.admin-btn-secondary {
+  @apply inline-flex items-center justify-center gap-1.5 h-8 px-3.5 text-xs font-medium rounded-full border border-dashed border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:border-neutral-600 dark:hover:border-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors cursor-pointer disabled:opacity-50;
+}
+
+.admin-btn-icon {
+  @apply inline-flex items-center justify-center size-8 rounded-lg border border-dashed border-neutral-300 dark:border-neutral-700 text-neutral-500 dark:text-neutral-400 hover:border-neutral-600 dark:hover:border-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer;
+}
+
+.admin-tab {
+  @apply inline-flex items-center justify-center h-8 px-3.5 text-xs rounded-full border border-dashed transition-colors cursor-pointer;
+}
+
+/* PhotoSwipe 底部极简图注 */
+.pswp-custom-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  max-width: min(86vw, 40rem);
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(23, 23, 23, 0.75);
+  color: #f5f5f5;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: center;
+  backdrop-filter: blur(8px);
   pointer-events: none;
-  @apply text-neutral-400 dark:text-neutral-600;
 }
 
-.tiptap-editor .ProseMirror table {
-  border-collapse: collapse;
-  width: 100%;
-  margin: 1.25rem 0;
+/* Vditor 编辑器外框与画布对齐（与前台文章正文 max-w-2xl = 42rem 宽度一致） */
+.vditor-blog-shell .vditor {
+  border: 0 !important;
+  border-radius: 0 !important;
+  --border-color: #e5e5e5;
+  --toolbar-background-color: rgba(250, 250, 250, 0.85);
+  --toolbar-icon-color: #525252;
+  --toolbar-icon-hover-color: #171717;
+  --panel-background-color: #ffffff;
+  --textarea-background-color: #ffffff;
+  --textarea-text-color: #171717;
+  --hover-background-color: #f5f5f5;
+  --blockquote-color: #525252;
+  --ir-bracket-color: #a3a3a3;
+  --ir-heading-color: #171717;
+  --ir-title-color: #737373;
+  --ir-bi-color: #171717;
+  --ir-link-color: #171717;
 }
 
-.tiptap-editor .ProseMirror td,
-.tiptap-editor .ProseMirror th {
-  @apply border border-neutral-300 dark:border-neutral-700 px-3 py-2 text-left;
+.dark .vditor-blog-shell .vditor,
+.vditor-blog-shell .vditor--dark {
+  --border-color: #262626;
+  --toolbar-background-color: rgba(23, 23, 23, 0.72);
+  --toolbar-icon-color: #a3a3a3;
+  --toolbar-icon-hover-color: #ffffff;
+  --panel-background-color: #0a0a0a;
+  --textarea-background-color: #0a0a0a;
+  --textarea-text-color: #f5f5f5;
+  --hover-background-color: #171717;
+  --blockquote-color: #a3a3a3;
+  --ir-bracket-color: #525252;
+  --ir-heading-color: #f5f5f5;
+  --ir-title-color: #737373;
+  --ir-bi-color: #f5f5f5;
+  --ir-link-color: #e5e5e5;
 }
 
-.tiptap-editor .ProseMirror th {
-  @apply bg-neutral-50 dark:bg-neutral-900 font-semibold;
+.vditor-blog-shell .vditor-toolbar {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+  border-bottom: 1px dashed var(--border-color) !important;
+}
+
+.vditor-blog-shell .vditor-content {
+  min-height: 0;
+}
+
+.vditor-blog-shell .vditor-ir pre.vditor-reset,
+.vditor-blog-shell .vditor-wysiwyg pre.vditor-reset,
+.vditor-blog-shell .vditor-preview .vditor-reset {
+  max-width: 42rem;
+  margin: 0 auto !important;
+  padding: 1.75rem 0 8rem !important;
+  background-color: transparent !important;
+}
+
+@media (max-width: 767px) {
+  .vditor-blog-shell .vditor-ir pre.vditor-reset,
+  .vditor-blog-shell .vditor-wysiwyg pre.vditor-reset,
+  .vditor-blog-shell .vditor-preview .vditor-reset {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+}
+
+/* IR 模式下点击代码块进入编辑时，隐藏下方重复的预览块，并由 CSS Highlight API 提供原地实时高亮 */
+.vditor-blog-shell .vditor-ir__node--expand[data-type='code-block'] > .vditor-ir__preview {
+  display: none !important;
+}
+
+.vditor-blog-shell .vditor-ir__node--expand[data-type='code-block'] .vditor-ir__marker--pre {
+  margin: 0.35rem 0 !important;
+}
+
+.vditor-blog-shell pre.vditor-ir__preview > code,
+.vditor-blog-shell .vditor-ir__preview pre > code,
+.vditor-blog-shell .vditor-ir__node--expand .vditor-ir__marker--pre > code,
+.vditor-blog-shell .vditor-wysiwyg pre > code,
+.vditor-blog-shell .vditor-preview pre > code {
+  display: block;
+  border-radius: 0.75rem !important;
+  border: 1px solid var(--code-border) !important;
+  background-color: var(--code-bg) !important;
+  color: var(--code-text) !important;
+  padding: 1rem 1.25rem !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-size: 0.875rem !important;
+  line-height: 1.7 !important;
+}
+
+/* Vditor 非编辑态代码块（.hljs-*）对齐前台 Shiki Vitesse Light / Dark */
+.vditor-blog-shell .hljs-comment,
+.vditor-blog-shell .hljs-quote {
+  color: #a0ada0 !important;
+  font-style: italic;
+}
+.vditor-blog-shell .hljs-keyword,
+.vditor-blog-shell .hljs-selector-tag,
+.vditor-blog-shell .hljs-meta {
+  color: #1e754f !important;
+}
+.vditor-blog-shell .hljs-string,
+.vditor-blog-shell .hljs-template-tag,
+.vditor-blog-shell .hljs-addition {
+  color: #b56959 !important;
+}
+.vditor-blog-shell .hljs-number,
+.vditor-blog-shell .hljs-literal,
+.vditor-blog-shell .hljs-variable,
+.vditor-blog-shell .hljs-template-variable {
+  color: #2f798a !important;
+}
+.vditor-blog-shell .hljs-title,
+.vditor-blog-shell .hljs-section {
+  color: #59873a !important;
+}
+.vditor-blog-shell .hljs-type,
+.vditor-blog-shell .hljs-built_in,
+.vditor-blog-shell .hljs-class {
+  color: #2e8f82 !important;
+}
+.vditor-blog-shell .hljs-name,
+.vditor-blog-shell .hljs-tag,
+.vditor-blog-shell .hljs-deletion {
+  color: #ab5959 !important;
+}
+.vditor-blog-shell .hljs-attribute,
+.vditor-blog-shell .hljs-attr,
+.vditor-blog-shell .hljs-property,
+.vditor-blog-shell .hljs-symbol,
+.vditor-blog-shell .hljs-bullet {
+  color: #998418 !important;
+}
+
+.dark .vditor-blog-shell .hljs-comment,
+.dark .vditor-blog-shell .hljs-quote {
+  color: #758575 !important;
+}
+.dark .vditor-blog-shell .hljs-keyword,
+.dark .vditor-blog-shell .hljs-selector-tag,
+.dark .vditor-blog-shell .hljs-meta {
+  color: #4d9375 !important;
+}
+.dark .vditor-blog-shell .hljs-string,
+.dark .vditor-blog-shell .hljs-template-tag,
+.dark .vditor-blog-shell .hljs-addition {
+  color: #c98a7d !important;
+}
+.dark .vditor-blog-shell .hljs-number,
+.dark .vditor-blog-shell .hljs-literal,
+.dark .vditor-blog-shell .hljs-variable,
+.dark .vditor-blog-shell .hljs-template-variable {
+  color: #4c9a91 !important;
+}
+.dark .vditor-blog-shell .hljs-title,
+.dark .vditor-blog-shell .hljs-section {
+  color: #80a665 !important;
+}
+.dark .vditor-blog-shell .hljs-type,
+.dark .vditor-blog-shell .hljs-built_in,
+.dark .vditor-blog-shell .hljs-class {
+  color: #5da994 !important;
+}
+.dark .vditor-blog-shell .hljs-name,
+.dark .vditor-blog-shell .hljs-tag,
+.dark .vditor-blog-shell .hljs-deletion {
+  color: #cb7676 !important;
+}
+.dark .vditor-blog-shell .hljs-attribute,
+.dark .vditor-blog-shell .hljs-attr,
+.dark .vditor-blog-shell .hljs-property,
+.dark .vditor-blog-shell .hljs-symbol,
+.dark .vditor-blog-shell .hljs-bullet {
+  color: #bd976a !important;
+}
+
+/* Vditor 点击进入编辑态代码块的实时语法高亮（CSS Custom Highlight API，与 Vitesse Light/Dark 完全同色） */
+::highlight(vditor-light-comment) {
+  color: #a0ada0;
+}
+::highlight(vditor-light-keyword) {
+  color: #1e754f;
+}
+::highlight(vditor-light-string) {
+  color: #b56959;
+}
+::highlight(vditor-light-number) {
+  color: #2f798a;
+}
+::highlight(vditor-light-title) {
+  color: #59873a;
+}
+::highlight(vditor-light-type) {
+  color: #2e8f82;
+}
+::highlight(vditor-light-name) {
+  color: #ab5959;
+}
+::highlight(vditor-light-attr) {
+  color: #998418;
+}
+
+::highlight(vditor-dark-comment) {
+  color: #758575;
+}
+::highlight(vditor-dark-keyword) {
+  color: #4d9375;
+}
+::highlight(vditor-dark-string) {
+  color: #c98a7d;
+}
+::highlight(vditor-dark-number) {
+  color: #4c9a91;
+}
+::highlight(vditor-dark-title) {
+  color: #80a665;
+}
+::highlight(vditor-dark-type) {
+  color: #5da994;
+}
+::highlight(vditor-dark-name) {
+  color: #cb7676;
+}
+::highlight(vditor-dark-attr) {
+  color: #bd976a;
+}
+
+.vditor-blog-shell .vditor-reset img {
+  max-height: 540px;
+}
+
+.vditor-blog-shell .vditor--fullscreen {
+  z-index: 60 !important;
 }

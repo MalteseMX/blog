@@ -16,7 +16,16 @@ const emit = defineEmits<{
 }>()
 
 const { uploading, uploadError, uploadFile } = useUpload()
+const { openFromContainer } = usePhotoSwipe()
+const previewBox = ref<HTMLElement | null>(null)
 const fileInput = ref<HTMLInputElement | null>(null)
+
+function onPreviewClick(event: MouseEvent) {
+  const target = event.target
+  if (target instanceof HTMLImageElement && previewBox.value) {
+    void openFromContainer(previewBox.value, target)
+  }
+}
 
 async function onFileChange(event: Event) {
   const input = event.target as HTMLInputElement
@@ -34,13 +43,15 @@ async function onFileChange(event: Event) {
   <div class="space-y-2">
     <div
       v-if="modelValue"
+      ref="previewBox"
       class="relative group overflow-hidden rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900"
     >
       <img
         :src="modelValue"
         alt="预览图"
-        class="w-full object-cover"
+        class="w-full object-cover cursor-zoom-in"
         :class="props.aspect === 'square' ? 'aspect-square max-h-44' : 'aspect-[16/9] max-h-44'"
+        @click="onPreviewClick"
       />
       <button
         type="button"

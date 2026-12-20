@@ -36,7 +36,7 @@
 
 点击顶部 **Deploy to Cloudflare Workers** 按钮，或在 `dash.cloudflare.com` 选择 **Workers & Pages → Create → Import a repository**：
 
-- 根目录 [wrangler.jsonc](file:///c:/Workspace/blog/wrangler.jsonc) 已配置 `r2_buckets: [{ "binding": "R2" }]`（省略固定桶名，部署时自动创建并绑定 R2 存储桶）与 `keep_vars: true`（保留控制台配置的变量与绑定），**无需修改代码或重新编译**。
+- 根目录 [wrangler.jsonc](./wrangler.jsonc) 已配置 `r2_buckets: [{ "binding": "R2" }]`（省略固定桶名，部署时自动创建并绑定 R2 存储桶）与 `keep_vars: true`（保留控制台配置的变量与绑定），**无需修改代码或重新编译**。
 
 ---
 

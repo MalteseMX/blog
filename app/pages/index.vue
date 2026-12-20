@@ -19,7 +19,7 @@ useHead(() => ({
 <template>
   <div>
     <!-- 未初始化提示横幅 -->
-    <div v-if="site && !site.initialized" class="relative z-20 max-w-4xl mx-auto mt-6 px-7 xl:px-0">
+    <div v-if="site && !site.initialized" class="relative z-20 max-w-4xl mx-auto mt-6 px-7 lg:px-0">
       <div
         class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-dashed border-neutral-400 dark:border-neutral-600 bg-neutral-50/80 dark:bg-neutral-900/60 text-sm"
       >
@@ -38,7 +38,7 @@ useHead(() => ({
     </div>
 
     <!-- Hero 首屏 -->
-    <section class="relative z-20 w-full max-w-4xl mx-auto mt-14 px-7 md:mt-24 xl:px-0">
+    <section class="relative z-20 w-full max-w-4xl mx-auto mt-14 px-7 md:mt-24 lg:px-0">
       <div class="flex flex-col items-center md:flex-row">
         <div class="relative w-full md:w-1/2">
           <h1

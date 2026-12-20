@@ -4,7 +4,7 @@ import type { TocItem } from '~~/shared/types/blog'
 const props = withDefaults(
   defineProps<{
     toc: TocItem[]
-    mode?: 'inline' | 'floating'
+    mode?: 'inline' | 'sidebar'
   }>(),
   {
     mode: 'inline'
@@ -12,7 +12,6 @@ const props = withDefaults(
 )
 
 const activeId = ref<string>(props.toc[0]?.id || '')
-const hovered = ref(false)
 
 const activeOffset = 150
 const scrollOffset = 96
@@ -25,16 +24,10 @@ function scrollToId(id: string) {
   activeId.value = id
 }
 
-function lineWidthClass(depth: 2 | 3 | 4) {
-  if (depth === 2) return 'w-7'
-  if (depth === 3) return 'w-5'
-  return 'w-3'
-}
-
-function floatingIndentClass(depth: 2 | 3 | 4) {
-  if (depth === 2) return 'pl-2'
-  if (depth === 3) return 'pl-5'
-  return 'pl-8'
+function sidebarIndentClass(depth: 2 | 3 | 4) {
+  if (depth === 2) return 'pl-3'
+  if (depth === 3) return 'pl-6'
+  return 'pl-9'
 }
 
 function inlineIndentClass(depth: 2 | 3 | 4) {
@@ -132,67 +125,34 @@ onUnmounted(() => {
     </details>
   </div>
 
-  <!-- 宽屏视口最右侧悬浮目录：完全独立于文章正文显示区之外 -->
+  <!-- 宽屏文章外侧粘性目录：常驻可读，紧贴文章右边缘 -->
   <aside
-    v-else-if="toc.length && mode === 'floating'"
-    class="hidden xl:flex fixed top-28 right-5 2xl:right-8 z-40 flex-col items-end"
-    aria-label="文章章节导航"
-    @mouseenter="hovered = true"
-    @mouseleave="hovered = false"
+    v-else-if="toc.length && mode === 'sidebar'"
+    class="w-full max-w-[232px]"
+    aria-label="文章章节目录"
   >
-    <!-- 静息态：靠右边缘的极简三档横线缩略图 -->
     <div
-      class="flex flex-col items-end gap-2.5 py-2 px-2 rounded-xl transition-opacity duration-200"
-      :class="hovered ? 'opacity-0 pointer-events-none' : 'opacity-100'"
+      class="flex items-center gap-1.5 pb-2.5 mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500"
     >
-      <button
-        v-for="item in toc"
-        :key="item.id"
-        type="button"
-        :aria-label="`跳转到 ${item.text}`"
-        class="py-0.5 cursor-pointer bg-transparent border-0 flex items-center justify-end"
-        @click="scrollToId(item.id)"
-      >
-        <span
-          class="block rounded-full transition-all duration-200"
-          :class="[
-            lineWidthClass(item.depth),
-            activeId === item.id
-              ? 'h-[4px] bg-neutral-900 dark:bg-white'
-              : 'h-[3px] bg-neutral-300 dark:bg-neutral-700'
-          ]"
-        />
-      </button>
+      <Icon name="ri:list-unordered" class="size-3.5" />
+      <span>目录</span>
     </div>
 
-    <!-- 悬停展开态：靠右浮现的毛玻璃虚线章节卡片，支持独立滚屏 -->
     <nav
-      class="absolute top-0 right-0 w-56 max-h-[calc(100vh-10rem)] overflow-y-auto thin-scrollbar p-3 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-white/92 dark:bg-neutral-950/92 backdrop-blur-xl shadow-lg transition-all duration-200 origin-top-right"
-      :class="
-        hovered
-          ? 'opacity-100 scale-100 pointer-events-auto'
-          : 'opacity-0 scale-95 pointer-events-none'
-      "
+      class="max-h-[calc(100vh-10rem)] overflow-y-auto thin-scrollbar border-l border-dashed border-neutral-200 dark:border-neutral-800"
     >
-      <div
-        class="flex items-center gap-1.5 px-2 pb-2 mb-1.5 text-[11px] font-semibold uppercase tracking-widest text-neutral-400 border-b border-dashed border-neutral-200 dark:border-neutral-800"
-      >
-        <Icon name="ri:list-unordered" class="size-3.5" />
-        <span>章节目录</span>
-      </div>
-
       <div class="flex flex-col gap-0.5">
         <button
           v-for="item in toc"
           :key="item.id"
           type="button"
           :aria-current="activeId === item.id ? 'true' : undefined"
-          class="w-full py-1.5 pr-2 text-xs text-left rounded-lg transition-colors cursor-pointer truncate border-l-2"
+          class="-ml-px w-full py-1.5 pr-2 text-[13px] leading-snug text-left border-l-2 transition-colors cursor-pointer bg-transparent break-words"
           :class="[
-            floatingIndentClass(item.depth),
+            sidebarIndentClass(item.depth),
             activeId === item.id
-              ? 'border-neutral-900 dark:border-white text-neutral-950 dark:text-white font-semibold bg-neutral-100/80 dark:bg-neutral-900'
-              : 'border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100/50 dark:hover:bg-neutral-900/50'
+              ? 'border-neutral-900 dark:border-white text-neutral-950 dark:text-white font-medium'
+              : 'border-transparent text-neutral-400 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200 hover:border-neutral-300 dark:hover:border-neutral-700'
           ]"
           @click="scrollToId(item.id)"
         >

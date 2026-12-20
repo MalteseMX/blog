@@ -1,75 +1,29 @@
 import { Marked } from 'marked'
+import { bundledLanguages } from 'shiki/bundle/web'
 import { createHighlighterCore, type HighlighterCore } from 'shiki/core'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
 import type { TocItem } from '../../shared/types/blog'
 
 let highlighterPromise: Promise<HighlighterCore> | null = null
 
-const SUPPORTED_LANGS = new Set([
-  'js',
-  'javascript',
-  'ts',
-  'typescript',
-  'jsx',
-  'tsx',
-  'vue',
-  'html',
-  'css',
-  'scss',
-  'json',
-  'yaml',
-  'yml',
-  'bash',
-  'sh',
-  'shell',
-  'sql',
-  'python',
-  'py',
-  'go',
-  'rust',
-  'rs',
-  'dockerfile',
-  'docker',
-  'ini',
-  'toml',
-  'diff',
-  'markdown',
-  'md',
-  'xml',
-  'nginx'
-])
-
 async function getHighlighter(): Promise<HighlighterCore> {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighterCore({
-      themes: [import('shiki/themes/andromeeda.mjs')],
-      langs: [
-        import('shiki/langs/javascript.mjs'),
-        import('shiki/langs/typescript.mjs'),
-        import('shiki/langs/jsx.mjs'),
-        import('shiki/langs/tsx.mjs'),
-        import('shiki/langs/vue.mjs'),
-        import('shiki/langs/html.mjs'),
-        import('shiki/langs/css.mjs'),
-        import('shiki/langs/json.mjs'),
-        import('shiki/langs/yaml.mjs'),
-        import('shiki/langs/bash.mjs'),
-        import('shiki/langs/sql.mjs'),
-        import('shiki/langs/python.mjs'),
-        import('shiki/langs/go.mjs'),
-        import('shiki/langs/rust.mjs'),
-        import('shiki/langs/dockerfile.mjs'),
-        import('shiki/langs/ini.mjs'),
-        import('shiki/langs/toml.mjs'),
-        import('shiki/langs/diff.mjs'),
-        import('shiki/langs/markdown.mjs'),
-        import('shiki/langs/xml.mjs'),
-        import('shiki/langs/nginx.mjs')
-      ],
+      themes: [import('shiki/themes/vitesse-light.mjs'), import('shiki/themes/vitesse-dark.mjs')],
+      langs: [],
       engine: createJavaScriptRegexEngine()
     })
   }
   return highlighterPromise
+}
+
+async function ensureLanguageLoaded(highlighter: HighlighterCore, lang: string): Promise<boolean> {
+  if (!lang || lang === 'text' || lang === 'plaintext' || lang === 'txt') return false
+  if (highlighter.getLoadedLanguages().includes(lang)) return true
+  const loader = bundledLanguages[lang as keyof typeof bundledLanguages]
+  if (!loader) return false
+  await highlighter.loadLanguage(loader)
+  return true
 }
 
 function escapeHtml(str: string): string {
@@ -106,8 +60,8 @@ export async function compilePostMarkdown(markdown: string): Promise<{
   const slugCount = new Map<string, number>()
   const highlighter = await getHighlighter()
 
-  // Pre-collect async code highlights by storing placeholders
-  const codeBlocks: Array<{ token: string; html: string }> = []
+  // Pre-collect code blocks and highlight asynchronously with on-demand Shiki language loading
+  const codeBlocks: Array<{ token: string; text: string; lang: string }> = []
 
   const marked = new Marked({
     gfm: true,
@@ -128,20 +82,7 @@ export async function compilePostMarkdown(markdown: string): Promise<{
       code({ text, lang }) {
         const cleanLang = (lang || '').trim().toLowerCase().split(/\s+/)[0] || 'text'
         const placeholder = `<!--SHIKI_BLOCK_${codeBlocks.length}-->`
-        let html: string
-        if (SUPPORTED_LANGS.has(cleanLang)) {
-          try {
-            html = highlighter.codeToHtml(text, {
-              lang: cleanLang,
-              theme: 'andromeeda'
-            })
-          } catch {
-            html = `<pre class="shiki andromeeda" style="background-color:#23262E;color:#D5CED9;overflow-x:auto" tabindex="0"><code>${escapeHtml(text)}</code></pre>`
-          }
-        } else {
-          html = `<pre class="shiki andromeeda" style="background-color:#23262E;color:#D5CED9;overflow-x:auto" tabindex="0" data-language="${escapeHtml(cleanLang)}"><code>${escapeHtml(text)}</code></pre>`
-        }
-        codeBlocks.push({ token: placeholder, html })
+        codeBlocks.push({ token: placeholder, text, lang: cleanLang })
         return `${placeholder}\n`
       },
       link({ href, title, tokens }) {
@@ -162,10 +103,30 @@ export async function compilePostMarkdown(markdown: string): Promise<{
 
   let html = await marked.parse(markdown || '')
   for (const block of codeBlocks) {
-    html = html.replace(block.token, block.html)
+    let innerHtml: string
+    const loaded = await ensureLanguageLoaded(highlighter, block.lang)
+    if (loaded) {
+      try {
+        innerHtml = highlighter.codeToHtml(block.text, {
+          lang: block.lang,
+          themes: {
+            light: 'vitesse-light',
+            dark: 'vitesse-dark'
+          },
+          defaultColor: false
+        })
+      } catch {
+        innerHtml = `<pre class="shiki shiki-themes" tabindex="0"><code>${escapeHtml(block.text)}</code></pre>`
+      }
+    } else {
+      innerHtml = `<pre class="shiki shiki-themes" tabindex="0" data-language="${escapeHtml(block.lang)}"><code>${escapeHtml(block.text)}</code></pre>`
+    }
+    const wrappedHtml = `<div class="code-block-wrapper not-prose" data-code-block><span class="code-block-lang">${escapeHtml(block.lang)}</span><button type="button" class="code-copy-btn" data-copy-code>复制</button>${innerHtml}</div>`
+    html = html.replace(block.token, wrappedHtml)
   }
 
   const plainSummary = html
+    .replace(/<div class="code-block-wrapper[\s\S]*?<\/pre><\/div>/gi, ' ')
     .replace(/<pre[\s\S]*?<\/pre>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')

@@ -1,4 +1,33 @@
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
+
+const require = createRequire(import.meta.url)
+const vditorDist = join(dirname(require.resolve('vditor/package.json')), 'dist')
+const vditorPublicAssets = [
+  { dir: join(vditorDist, 'css'), baseURL: '/_vditor/dist/css', maxAge: 60 * 60 * 24 * 30 },
+  { dir: join(vditorDist, 'images'), baseURL: '/_vditor/dist/images', maxAge: 60 * 60 * 24 * 30 },
+  {
+    dir: join(vditorDist, 'js', 'lute'),
+    baseURL: '/_vditor/dist/js/lute',
+    maxAge: 60 * 60 * 24 * 30
+  },
+  {
+    dir: join(vditorDist, 'js', 'i18n'),
+    baseURL: '/_vditor/dist/js/i18n',
+    maxAge: 60 * 60 * 24 * 30
+  },
+  {
+    dir: join(vditorDist, 'js', 'icons'),
+    baseURL: '/_vditor/dist/js/icons',
+    maxAge: 60 * 60 * 24 * 30
+  },
+  {
+    dir: join(vditorDist, 'js', 'highlight.js'),
+    baseURL: '/_vditor/dist/js/highlight.js',
+    maxAge: 60 * 60 * 24 * 30
+  }
+]
 
 const nitroPreset = process.env.NITRO_PRESET || 'cloudflare_module'
 const isCloudflarePreset = nitroPreset.startsWith('cloudflare')
@@ -61,6 +90,7 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: nitroPreset,
+    publicAssets: vditorPublicAssets,
     ...(isCloudflarePreset
       ? {
           cloudflare: {

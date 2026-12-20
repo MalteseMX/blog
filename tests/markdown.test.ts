@@ -14,6 +14,8 @@ describe('markdown compiler & sanitizer', () => {
     expect(res.html).toContain('id="介绍"')
     expect(res.html).toContain('id="介绍-1"')
     expect(res.html).toContain('shiki')
+    expect(res.html).toContain('--shiki-light')
+    expect(res.html).toContain('--shiki-dark')
     expect(res.plainSummary).toContain('第一段文字')
     expect(res.plainSummary).not.toContain('const x')
   })

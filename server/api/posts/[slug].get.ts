@@ -2,6 +2,7 @@ import { and, eq, sql } from 'drizzle-orm'
 import { posts, withDb } from '../../database'
 import { hydratePosts } from '../../utils/posts'
 import { getOptionalAdmin } from '../../utils/auth'
+import { compilePostMarkdown } from '../../utils/markdown'
 
 export default defineEventHandler(async (event) => {
   const slug = decodeURIComponent(getRouterParam(event, 'slug') || '')
@@ -19,6 +20,24 @@ export default defineEventHandler(async (event) => {
     const [row] = await db.select().from(posts).where(condition).limit(1)
     if (!row) return null
 
+    let contentHtml = row.contentHtml
+    let toc = row.tocJson || []
+
+    // 兼容旧版渲染缓存：若检测到文章含旧版单主题代码块 HTML，自动用当前双主题 Shiki 重新编译并回写
+    const hasLegacyCodeBlock =
+      contentHtml.includes('shiki andromeeda') ||
+      (row.contentMd.includes('```') && !contentHtml.includes('data-code-block'))
+    if (hasLegacyCodeBlock) {
+      const recompiled = await compilePostMarkdown(row.contentMd)
+      contentHtml = recompiled.html
+      toc = recompiled.toc
+      await db
+        .update(posts)
+        .set({ contentHtml, tocJson: toc })
+        .where(eq(posts.id, row.id))
+        .catch(() => {})
+    }
+
     if (row.status === 'published') {
       await db
         .update(posts)
@@ -32,8 +51,8 @@ export default defineEventHandler(async (event) => {
       ...hydrated!,
       viewsCount: row.viewsCount + (row.status === 'published' ? 1 : 0),
       contentMd: row.contentMd,
-      contentHtml: row.contentHtml,
-      toc: row.tocJson || []
+      contentHtml,
+      toc
     }
   })
 

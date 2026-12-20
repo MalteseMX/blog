@@ -36,7 +36,7 @@ export default defineEventHandler(async (event) => {
 
 - 所见即所得实时编辑与纯 Markdown 源码双向切换
 - 拖拽或粘贴截图直接上传至 Cloudflare R2
-- 代码高亮（Shiki \`andromeeda\` 主题）与右侧极简线条悬浮目录
+- 代码高亮（Shiki 明暗双主题）与右侧极简粘性章节目录
 - 原生自建评论系统（支持楼中楼、Markdown 预览与博主徽章）
 
 \`\`\`ts

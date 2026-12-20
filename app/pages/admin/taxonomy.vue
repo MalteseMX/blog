@@ -47,16 +47,11 @@ async function deleteTag(tag: TagSummary) {
 </script>
 
 <template>
-  <div class="space-y-8">
-    <div>
-      <h1 class="text-2xl font-bold tracking-tight">分类与标签</h1>
-      <p class="mt-1 text-sm text-neutral-500">管理文章分类，标签可在写文章时直接回车新建</p>
-    </div>
-
+  <AdminWorkspace title="分类与标签" description="管理文章分类，标签可在写文章时直接回车新建">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <!-- 新建分类 -->
       <form
-        class="lg:col-span-5 lg:sticky lg:top-8 p-5 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-white/85 dark:bg-neutral-950/85 space-y-4"
+        class="lg:col-span-5 lg:sticky lg:top-0 admin-card p-5 space-y-4"
         @submit.prevent="createCategory"
       >
         <h2 class="text-sm font-semibold">新建分类</h2>
@@ -65,35 +60,29 @@ async function deleteTag(tag: TagSummary) {
           type="text"
           required
           placeholder="分类名称，如：创作集 *"
-          class="w-full px-3.5 py-2 text-sm rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-transparent outline-none focus:border-neutral-500"
+          class="admin-input"
         />
         <input
           v-model="form.slug"
           type="text"
           placeholder="Slug（留空自动生成）"
-          class="w-full px-3.5 py-2 text-sm rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-transparent outline-none focus:border-neutral-500"
+          class="admin-input"
         />
         <input
           v-model="form.description"
           type="text"
           placeholder="一句话描述（选填）"
-          class="w-full px-3.5 py-2 text-sm rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-transparent outline-none focus:border-neutral-500"
+          class="admin-input"
         />
         <p v-if="errorMsg" class="text-xs text-red-500">{{ errorMsg }}</p>
-        <button
-          type="submit"
-          :disabled="creating"
-          class="w-full px-4 py-2 text-xs font-semibold rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 cursor-pointer disabled:opacity-50"
-        >
+        <button type="submit" :disabled="creating" class="admin-btn-primary w-full !h-9">
           {{ creating ? '提交中...' : '添加分类' }}
         </button>
       </form>
 
       <!-- 分类与标签列表 -->
       <div class="lg:col-span-7 space-y-6">
-        <div
-          class="p-5 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-white/85 dark:bg-neutral-950/85"
-        >
+        <div class="admin-card p-5">
           <h2 class="text-sm font-semibold mb-3">全部分类 ({{ data?.categories?.length || 0 }})</h2>
           <div
             v-if="data?.categories?.length"
@@ -106,13 +95,14 @@ async function deleteTag(tag: TagSummary) {
             >
               <div>
                 <span class="font-medium">{{ cat.name }}</span>
-                <span class="ml-2 text-xs text-neutral-400"
-                  >/{{ cat.slug }} · {{ cat.postCount || 0 }} 篇</span
-                >
+                <span class="ml-2 text-xs text-neutral-400">
+                  /{{ cat.slug }} · {{ cat.postCount || 0 }} 篇
+                </span>
               </div>
               <button
                 type="button"
-                class="p-1.5 text-neutral-400 hover:text-red-500 cursor-pointer"
+                class="admin-btn-icon hover:!border-red-400 hover:!text-red-500"
+                title="删除分类"
                 @click="deleteCategory(cat)"
               >
                 <Icon name="ri:delete-bin-6-line" class="size-4" />
@@ -122,9 +112,7 @@ async function deleteTag(tag: TagSummary) {
           <p v-else class="py-4 text-xs text-neutral-400 text-center">暂无分类</p>
         </div>
 
-        <div
-          class="p-5 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-white/85 dark:bg-neutral-950/85"
-        >
+        <div class="admin-card p-5">
           <h2 class="text-sm font-semibold mb-3">全部标签 ({{ data?.tags?.length || 0 }})</h2>
           <div v-if="data?.tags?.length" class="flex flex-wrap gap-2">
             <span
@@ -146,5 +134,5 @@ async function deleteTag(tag: TagSummary) {
         </div>
       </div>
     </div>
-  </div>
+  </AdminWorkspace>
 </template>
