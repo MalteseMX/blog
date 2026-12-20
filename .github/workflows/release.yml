@@ -1,0 +1,172 @@
+name: Release (GHCR Docker & Cloudflare Dashboard Bundle)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '发布版本号（如 v1.0.0，留空则自动使用 v0.0.0-sha）'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  quality:
+    name: Format, Lint & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check formatting (Prettier)
+        run: pnpm format:check
+
+      - name: Lint (ESLint)
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
+  docker-ghcr:
+    name: Build & Push Docker Image to GHCR
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') }}
+            type=sha,prefix=sha-
+
+      - name: Build and push multi-arch Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  cloudflare-release:
+    name: Build Cloudflare Dashboard Direct-Upload Bundle & Release
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Cloudflare Pages direct-upload bundle
+        run: pnpm build:pages
+
+      - name: Resolve release tag
+        id: rel
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+          elif [[ -n "${{ inputs.tag }}" ]]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="v0.0.0-${GITHUB_SHA::7}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "repo_lower=$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+
+      - name: Assemble Cloudflare direct-upload directory
+        run: node scripts/package-cloudflare.mjs
+
+      - name: Archive release assets (.zip & SHA256SUMS)
+        shell: bash
+        run: |
+          TAG="${{ steps.rel.outputs.tag }}"
+          mkdir -p release-assets
+          (cd dist-cf-bundle && zip -r "../release-assets/blog-cloudflare-${TAG}.zip" .)
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.rel.outputs.tag }}
+          name: Release ${{ steps.rel.outputs.tag }}
+          generate_release_notes: true
+          files: |
+            release-assets/blog-cloudflare-${{ steps.rel.outputs.tag }}.zip
+            release-assets/SHA256SUMS.txt
+          body: |
+            ## 在 `dash.cloudflare.com` 直接导入部署（无需本地命令行或重新编译）
+
+            ### 方式 A：下载本 Release ZIP 直接拖拽上传（免 Fork / 免编译）
+            1. 下载附件 `blog-cloudflare-${{ steps.rel.outputs.tag }}.zip`（根目录已包含 `_worker.js/`、`_routes.json` 与全部静态资源）。
+            2. 打开 [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages** → **Use direct upload**，直接拖入该 ZIP 完成上传。
+            3. 在项目 **Settings → Runtime / Compatibility flags** 中添加 `nodejs_compat`。
+            4. 在 **Settings → Bindings / Variables and Secrets** 中完成绑定：
+               - **R2 存储桶**：添加 R2 Binding，变量名填 `R2`
+               - **数据库（二选一）**：
+                 - 推荐 **Hyperdrive**：在控制台 **Storage & Databases → Hyperdrive** 创建指向你 PostgreSQL 的配置后，在项目中添加 Hyperdrive Binding，变量名填 `HYPERDRIVE`
+                 - 或直接添加 Secret：`DATABASE_URL`
+               - **会话密钥**：添加 Secret `NUXT_APP_SECRET`（32 位以上随机字符）
+            5. 打开部署域名下的 `/setup`，程序自动建表并引导创建管理员。
+
+            ### 方式 B：一键关联 GitHub 仓库部署（自动创建 R2）
+            [![Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/${{ github.repository }})
+
+            仓库内 `wrangler.jsonc` 已启用 R2 自动创建与 `keep_vars: true`，点击后在控制台填入 `NUXT_APP_SECRET` 并绑定 Hyperdrive（或填写 `DATABASE_URL`）即可，无需改代码或重新编译。
+
+            ## Docker 镜像（GHCR，支持 `amd64` / `arm64`）
+            ```bash
+            docker pull ghcr.io/${{ steps.rel.outputs.repo_lower }}:${{ steps.rel.outputs.tag }}
+            docker pull ghcr.io/${{ steps.rel.outputs.repo_lower }}:latest
+            ```

@@ -1,0 +1,11 @@
+.nuxt
+.output
+.data
+.wrangler
+dist-cf-bundle
+release-assets
+node_modules
+pnpm-lock.yaml
+server/database/migrations
+*.min.js
+*.min.css

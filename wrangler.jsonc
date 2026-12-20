@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blog",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2025-07-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".output/public",
+    "binding": "ASSETS"
+  },
+  // 省略 bucket_name：在 dash.cloudflare.com 导入或一键部署时自动创建并绑定 R2 存储桶
+  "r2_buckets": [
+    {
+      "binding": "R2"
+    }
+  ],
+  // 必需密钥（数据库可通过控制台绑定 Hyperdrive 变量名 HYPERDRIVE，或配置 DATABASE_URL）
+  "secrets": {
+    "required": ["NUXT_APP_SECRET"]
+  }
+}

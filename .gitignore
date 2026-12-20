@@ -4,7 +4,11 @@
 .nuxt
 .nitro
 .cache
+.wrangler
+.dev.vars
 dist
+dist-cf-bundle
+release-assets
 
 # Node dependencies
 node_modules

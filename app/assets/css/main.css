@@ -1,0 +1,208 @@
+@import 'tailwindcss';
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply antialiased bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100;
+  }
+}
+
+/* 顶部虚线方格背景（纯 CSS 替代原站 108 个 DOM 节点，视觉完全一致） */
+.bg-dashed-grid-left,
+.bg-dashed-grid-right {
+  background-image:
+    linear-gradient(to right, rgba(212, 212, 212, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 212, 212, 0.55) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.dark .bg-dashed-grid-left,
+.dark .bg-dashed-grid-right {
+  background-image:
+    linear-gradient(to right, rgba(64, 64, 64, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(64, 64, 64, 0.55) 1px, transparent 1px);
+}
+
+@media (min-width: 640px) {
+  .bg-dashed-grid-left,
+  .bg-dashed-grid-right {
+    background-size: 56px 56px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bg-dashed-grid-left,
+  .bg-dashed-grid-right {
+    background-size: 72px 72px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .bg-dashed-grid-left,
+  .bg-dashed-grid-right {
+    background-size: 88px 88px;
+  }
+}
+
+/* 日出 / 月落暗黑切换动效 */
+#sun-icon,
+#moon-icon {
+  transform: translateZ(0);
+}
+
+.dark-toggle:hover #sun-icon,
+.dark-toggle:hover #moon-icon {
+  transform: translate3d(0, 6px, 0);
+}
+
+.horizon .setting {
+  animation: 0.9s ease 0s 1 setting;
+}
+
+.horizon .rising {
+  animation: 0.9s ease 0s 1 rising;
+}
+
+@keyframes setting {
+  0% {
+    transform: translate3d(0, 6px, 0);
+  }
+  40% {
+    transform: translate3d(0, -2px, 0);
+  }
+  100% {
+    transform: translate3d(0, 26px, 0);
+  }
+}
+
+@keyframes rising {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  40% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.25s ease-out;
+}
+
+/* Prose 正文精细定制 */
+.prose h2,
+.prose h3,
+.prose h4 {
+  scroll-margin-top: 6rem;
+}
+
+.prose img,
+.prose video {
+  border-radius: 14px;
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* 极简细滚动条（编辑器、右侧属性栏、悬浮目录、代码块） */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(163, 163, 163, 0.45) transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(163, 163, 163, 0.4);
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(115, 115, 115, 0.65);
+}
+
+.prose pre.shiki {
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.875em;
+  line-height: 1.7;
+}
+
+.prose :not(pre) > code {
+  @apply px-1.5 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800/80 font-medium text-[0.875em];
+}
+
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}
+
+/* TipTap 可视化编辑器样式 */
+.tiptap-editor,
+.tiptap-editor > div {
+  height: 100%;
+}
+
+.tiptap-editor .ProseMirror {
+  outline: none;
+  min-height: 100%;
+}
+
+.tiptap-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  @apply text-neutral-400 dark:text-neutral-600;
+}
+
+.tiptap-editor .ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.25rem 0;
+}
+
+.tiptap-editor .ProseMirror td,
+.tiptap-editor .ProseMirror th {
+  @apply border border-neutral-300 dark:border-neutral-700 px-3 py-2 text-left;
+}
+
+.tiptap-editor .ProseMirror th {
+  @apply bg-neutral-50 dark:bg-neutral-900 font-semibold;
+}
