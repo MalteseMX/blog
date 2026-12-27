@@ -16,6 +16,7 @@ const form = reactive<SiteSettingsData>({
   logoUrl: data.value?.settings.logoUrl || '',
   startDate: data.value?.settings.startDate || '',
   footerCopyright: data.value?.settings.footerCopyright || '',
+  defaultLicense: data.value?.settings.defaultLicense || '',
   aboutContentMd: data.value?.settings.aboutContentMd || '',
   aboutContentHtml: data.value?.settings.aboutContentHtml || '',
   aboutToc: data.value?.settings.aboutToc || [],
@@ -116,6 +117,12 @@ async function saveSettings() {
           <div class="space-y-1.5">
             <label class="block text-xs text-neutral-500">页脚版权声明</label>
             <input v-model="form.footerCopyright" type="text" class="admin-input" />
+          </div>
+          <div class="space-y-1.5 md:col-span-2">
+            <label class="block text-xs text-neutral-500">
+              所有文章默认许可协议（单篇文章可单独覆盖或关闭）
+            </label>
+            <AdminLicenseSelector v-model="form.defaultLicense" mode="global" />
           </div>
         </div>
 

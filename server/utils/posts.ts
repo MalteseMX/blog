@@ -54,6 +54,7 @@ export async function hydratePosts(
     title: p.title,
     summary: p.summary,
     coverUrl: p.coverUrl,
+    license: p.license,
     status: p.status,
     isPinned: p.isPinned,
     viewsCount: p.viewsCount,

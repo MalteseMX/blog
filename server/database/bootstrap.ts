@@ -40,6 +40,7 @@ const SCHEMA_STATEMENTS = [
     "content_html" text DEFAULT '' NOT NULL,
     "toc_json" jsonb DEFAULT '[]'::jsonb NOT NULL,
     "cover_url" text,
+    "license" text,
     "category_id" integer REFERENCES "categories"("id") ON DELETE SET NULL,
     "author_id" uuid REFERENCES "users"("id") ON DELETE SET NULL,
     "status" text DEFAULT 'draft' NOT NULL,
@@ -100,6 +101,7 @@ const SCHEMA_STATEMENTS = [
     "size" integer NOT NULL,
     "created_at" timestamp with time zone DEFAULT now() NOT NULL
   )`,
+  `ALTER TABLE "posts" ADD COLUMN IF NOT EXISTS "license" text`,
   `CREATE UNIQUE INDEX IF NOT EXISTS "posts_slug_idx" ON "posts" ("slug")`,
   `CREATE INDEX IF NOT EXISTS "posts_status_published_idx" ON "posts" ("status", "published_at")`,
   `CREATE INDEX IF NOT EXISTS "posts_category_idx" ON "posts" ("category_id")`,

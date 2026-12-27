@@ -57,6 +57,7 @@ export const posts = pgTable(
     contentHtml: text('content_html').notNull().default(''),
     tocJson: jsonb('toc_json').$type<TocItem[]>().notNull().default([]),
     coverUrl: text('cover_url'),
+    license: text('license'),
     categoryId: integer('category_id').references(() => categories.id, { onDelete: 'set null' }),
     authorId: uuid('author_id').references(() => users.id, { onDelete: 'set null' }),
     status: text('status').$type<'draft' | 'published' | 'archived'>().notNull().default('draft'),

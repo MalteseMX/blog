@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PostDetail } from '~~/shared/types/blog'
+import { resolvePostLicense } from '~~/shared/utils/license'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug || ''))
@@ -16,6 +17,10 @@ if (error.value) {
     statusMessage: '文章不存在或已下线'
   })
 }
+
+const resolvedLicense = computed(() =>
+  post.value ? resolvePostLicense(post.value.license, site.value?.settings.defaultLicense) : null
+)
 
 useHead(() => ({
   title: post.value
@@ -70,6 +75,13 @@ useHead(() => ({
       <div v-html="post.contentHtml" />
 
       <template #after>
+        <BlogArticleLicense
+          v-if="resolvedLicense"
+          :license="resolvedLicense"
+          :author="site?.settings.siteName || 'Maltese'"
+          :slug="post.slug"
+          :published-at="post.publishedAt || post.createdAt"
+        />
         <BlogCommentSection :slug="post.slug" />
       </template>
     </BlogArticleFrame>

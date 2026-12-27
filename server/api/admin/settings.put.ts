@@ -13,6 +13,7 @@ const settingsSchema = z.object({
   logoUrl: z.string().trim().max(500).default(''),
   startDate: z.string().trim().max(30),
   footerCopyright: z.string().trim().max(200),
+  defaultLicense: z.string().trim().max(200).default(''),
   aboutContentMd: z.string().default(''),
   commentRequireApproval: z.boolean().default(false),
   socials: z

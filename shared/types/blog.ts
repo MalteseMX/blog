@@ -19,6 +19,7 @@ export interface SiteSettingsData {
   logoUrl: string
   startDate: string
   footerCopyright: string
+  defaultLicense: string
   aboutContentMd: string
   aboutContentHtml: string
   aboutToc: TocItem[]
@@ -48,6 +49,7 @@ export interface PostListItem {
   title: string
   summary: string
   coverUrl: string | null
+  license: string | null
   status: 'draft' | 'published' | 'archived'
   isPinned: boolean
   viewsCount: number

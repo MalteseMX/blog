@@ -6,6 +6,7 @@ const props = defineProps<{
 }>()
 
 const router = useRouter()
+const { data: site } = await useSiteData()
 
 const settingsOpen = ref(false)
 
@@ -19,6 +20,7 @@ const form = reactive({
   summary: '',
   contentMd: '',
   coverUrl: '',
+  license: '',
   categoryId: null as number | null,
   tagNames: [] as string[],
   status: 'draft' as 'draft' | 'published' | 'archived',
@@ -41,6 +43,7 @@ if (props.postId) {
     form.summary = p.summary || ''
     form.contentMd = p.contentMd || ''
     form.coverUrl = p.coverUrl || ''
+    form.license = p.license || ''
     form.categoryId = p.categoryId ?? null
     form.tagNames = (p.tags || []).map((t: TagSummary) => t.name)
     form.status = p.status || 'draft'
@@ -79,6 +82,7 @@ async function save(targetStatus?: 'draft' | 'published') {
       summary: form.summary,
       contentMd: form.contentMd,
       coverUrl: form.coverUrl || null,
+      license: form.license.trim() || null,
       categoryId: form.categoryId,
       tagNames: form.tagNames,
       status: form.status,
@@ -334,6 +338,18 @@ onUnmounted(() => {
               发布时间（选填）
             </label>
             <input v-model="form.publishedAt" type="datetime-local" class="admin-input-sm" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
+              许可协议
+            </label>
+            <AdminLicenseSelector
+              v-model="form.license"
+              mode="post"
+              :default-license="site?.settings.defaultLicense"
+              compact
+            />
           </div>
 
           <label

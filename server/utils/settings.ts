@@ -12,6 +12,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   logoUrl: '',
   startDate: new Date().toISOString().slice(0, 10),
   footerCopyright: `© ${new Date().getFullYear()} Maltese · maltese.app`,
+  defaultLicense: '',
   aboutContentMd:
     '## 关于我\n\n欢迎来到我的个人博客，你可以在后台的 **站点设置** 中随时编辑这里的内容。',
   aboutContentHtml:

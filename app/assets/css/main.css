@@ -602,19 +602,44 @@
 .vditor-blog-shell .vditor-ir pre.vditor-reset,
 .vditor-blog-shell .vditor-wysiwyg pre.vditor-reset,
 .vditor-blog-shell .vditor-preview .vditor-reset {
-  max-width: 42rem;
-  margin: 0 auto !important;
-  padding: 1.75rem 0 8rem !important;
+  width: 100%;
+  max-width: none;
+  margin: 0 !important;
+  padding: 1.75rem max(1.5rem, calc((100% - 42rem) / 2)) 8rem !important;
   background-color: transparent !important;
 }
 
-@media (max-width: 767px) {
-  .vditor-blog-shell .vditor-ir pre.vditor-reset,
-  .vditor-blog-shell .vditor-wysiwyg pre.vditor-reset,
-  .vditor-blog-shell .vditor-preview .vditor-reset {
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
-  }
+.vditor-blog-shell .vditor-ir pre.vditor-reset,
+.vditor-blog-shell .vditor-wysiwyg pre.vditor-reset,
+.vditor-blog-shell .vditor-sv {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(163, 163, 163, 0.45) transparent;
+}
+
+.vditor-blog-shell .vditor-ir pre.vditor-reset::-webkit-scrollbar,
+.vditor-blog-shell .vditor-wysiwyg pre.vditor-reset::-webkit-scrollbar,
+.vditor-blog-shell .vditor-sv::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.vditor-blog-shell .vditor-ir pre.vditor-reset::-webkit-scrollbar-track,
+.vditor-blog-shell .vditor-wysiwyg pre.vditor-reset::-webkit-scrollbar-track,
+.vditor-blog-shell .vditor-sv::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.vditor-blog-shell .vditor-ir pre.vditor-reset::-webkit-scrollbar-thumb,
+.vditor-blog-shell .vditor-wysiwyg pre.vditor-reset::-webkit-scrollbar-thumb,
+.vditor-blog-shell .vditor-sv::-webkit-scrollbar-thumb {
+  background-color: rgba(163, 163, 163, 0.4);
+  border-radius: 9999px;
+}
+
+.vditor-blog-shell .vditor-ir pre.vditor-reset::-webkit-scrollbar-thumb:hover,
+.vditor-blog-shell .vditor-wysiwyg pre.vditor-reset::-webkit-scrollbar-thumb:hover,
+.vditor-blog-shell .vditor-sv::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(115, 115, 115, 0.65);
 }
 
 /* IR 编辑态代码块隐藏下方重复预览，改由 CSS Highlight API 高亮 */
