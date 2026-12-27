@@ -1,10 +1,3 @@
-/**
- * 使用浏览器原生 CSS Custom Highlight API（CSS.highlights）为 Vditor IR 模式下
- * 处于编辑态的代码块（.vditor-ir__marker--pre > code）提供实时语法高亮：
- * - 不修改 contenteditable 内的任何 DOM 节点，绝不重置光标、不影响中文输入法与撤销栈
- * - 复用 Vditor 已加载的本地 window.hljs 词法分析器，零额外语言表硬编码
- */
-
 const TOKEN_GROUPS = [
   'comment',
   'keyword',

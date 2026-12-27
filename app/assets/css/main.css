@@ -16,7 +16,6 @@
   }
 }
 
-/* 顶部虚线方格背景（纯 CSS 替代原站 108 个 DOM 节点，视觉完全一致） */
 .bg-dashed-grid-left,
 .bg-dashed-grid-right {
   background-image:
@@ -53,7 +52,6 @@
   }
 }
 
-/* 日出 / 月落暗黑切换动效 */
 #sun-icon,
 #moon-icon {
   transform: translateZ(0);
@@ -114,7 +112,6 @@
   animation: slide-up 0.25s ease-out;
 }
 
-/* Prose 正文精细定制 */
 .prose h2,
 .prose h3,
 .prose h4 {
@@ -132,7 +129,6 @@
   max-width: 100%;
 }
 
-/* 极简细滚动条（编辑器、右侧属性栏、悬浮目录、代码块） */
 .thin-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: rgba(163, 163, 163, 0.45) transparent;
@@ -156,9 +152,6 @@
   background-color: rgba(115, 115, 115, 0.65);
 }
 
-/* ==========================================================================
-   全站统一文章排版系统（前台文章正文 .blog-prose 与后台 Vditor 编辑器共用同一套样式）
-   ========================================================================== */
 :root {
   --prose-body: #3f3f46;
   --prose-heading: #171717;
@@ -375,9 +368,6 @@
   color: var(--prose-heading) !important;
 }
 
-/* ==========================================================================
-   前台 Shiki & 编辑器 Vditor 统一极简双主题代码块（无标题栏，明暗自动切换）
-   ========================================================================== */
 .code-block-wrapper {
   position: relative;
   margin: 1.5rem 0;
@@ -506,7 +496,6 @@
   content: none;
 }
 
-/* 评论区或非 Shiki 代码块同样保持一致的明暗双主题极简风 */
 .prose pre:not(.shiki) {
   border-radius: 0.75rem;
   border: 1px solid var(--code-border);
@@ -518,7 +507,6 @@
   overflow-x: auto;
 }
 
-/* 管理后台统一极简虚线设计令牌（全工作区卡片、输入框、按钮、筛选标签一套规范） */
 .admin-card {
   @apply rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-800 bg-white dark:bg-neutral-950;
 }
@@ -547,7 +535,6 @@
   @apply inline-flex items-center justify-center h-8 px-3.5 text-xs rounded-full border border-dashed transition-colors cursor-pointer;
 }
 
-/* PhotoSwipe 底部极简图注 */
 .pswp-custom-caption {
   position: absolute;
   left: 50%;
@@ -565,7 +552,6 @@
   pointer-events: none;
 }
 
-/* Vditor 编辑器外框与画布对齐（与前台文章正文 max-w-2xl = 42rem 宽度一致） */
 .vditor-blog-shell .vditor {
   border: 0 !important;
   border-radius: 0 !important;
@@ -631,7 +617,7 @@
   }
 }
 
-/* IR 模式下点击代码块进入编辑时，隐藏下方重复的预览块，并由 CSS Highlight API 提供原地实时高亮 */
+/* IR 编辑态代码块隐藏下方重复预览，改由 CSS Highlight API 高亮 */
 .vditor-blog-shell .vditor-ir__node--expand[data-type='code-block'] > .vditor-ir__preview {
   display: none !important;
 }
@@ -656,7 +642,6 @@
   line-height: 1.7 !important;
 }
 
-/* Vditor 非编辑态代码块（.hljs-*）对齐前台 Shiki Vitesse Light / Dark */
 .vditor-blog-shell .hljs-comment,
 .vditor-blog-shell .hljs-quote {
   color: #a0ada0 !important;
@@ -742,7 +727,6 @@
   color: #bd976a !important;
 }
 
-/* Vditor 点击进入编辑态代码块的实时语法高亮（CSS Custom Highlight API，与 Vitesse Light/Dark 完全同色） */
 ::highlight(vditor-light-comment) {
   color: #a0ada0;
 }

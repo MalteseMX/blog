@@ -42,7 +42,6 @@ useHead(() => ({
     </div>
 
     <div class="flex flex-col w-full gap-4 my-8">
-      <!-- 虚线搜索框 -->
       <label class="sr-only" for="searchInput">搜索关键词</label>
       <div class="relative">
         <input

@@ -41,7 +41,6 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <!-- 占位防抖高度 -->
   <div class="relative w-full h-20 opacity-0 pointer-events-none" />
 
   <header
@@ -56,7 +55,6 @@ onUnmounted(() => {
           : 'border-transparent'
       "
     >
-      <!-- Logo -->
       <NuxtLink
         to="/"
         class="relative z-30 flex items-center space-x-2 text-base font-semibold text-black dark:text-white group"
@@ -76,18 +74,15 @@ onUnmounted(() => {
         <span class="text-nowrap">{{ site?.settings.siteName || 'Maltese' }}</span>
       </NuxtLink>
 
-      <!-- 移动端遮罩 -->
       <div
         v-if="mobileOpen"
         class="fixed inset-0 z-20 w-screen h-screen bg-white/90 dark:bg-neutral-950/90 transition-opacity duration-300 sm:hidden"
         @click="mobileOpen = false"
       />
 
-      <!-- 导航区 -->
       <nav
         class="relative z-30 flex flex-row-reverse items-center justify-start text-sm sm:flex-row sm:justify-end text-neutral-500 dark:text-neutral-400"
       >
-        <!-- 移动端汉堡/关闭 -->
         <button
           type="button"
           class="flex items-center justify-center w-8 h-8 ml-2 cursor-pointer text-neutral-700 dark:text-neutral-200 sm:hidden"
@@ -97,7 +92,6 @@ onUnmounted(() => {
           <Icon :name="mobileOpen ? 'ri:close-line' : 'ri:menu-3-line'" class="w-6 h-6" />
         </button>
 
-        <!-- 菜单项 -->
         <div
           class="fixed left-0 z-40 w-full px-3 transition-all duration-300 ease-out sm:static sm:w-auto sm:px-0 sm:flex sm:flex-row sm:items-center"
           :class="[
@@ -128,7 +122,6 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <!-- 暗黑模式切换 -->
         <div class="flex items-center sm:ml-2">
           <CommonThemeToggle />
         </div>

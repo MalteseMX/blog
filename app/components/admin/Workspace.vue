@@ -34,7 +34,6 @@ function handleSubmit(event: Event) {
     class="flex flex-col flex-1 min-h-0 h-full bg-white dark:bg-neutral-950"
     @submit="handleSubmit"
   >
-    <!-- 统一工作区固定顶栏（h-14 与左侧导航顶栏精确对齐，全后台所有页面完全一致） -->
     <header
       class="flex-shrink-0 h-14 px-4 sm:px-6 flex items-center justify-between gap-3 border-b border-dashed border-neutral-300 dark:border-neutral-800 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-xl z-20"
     >
@@ -73,7 +72,6 @@ function handleSubmit(event: Event) {
       </div>
     </header>
 
-    <!-- 工作区主内容体：普通页为唯一上下滚动区域，全铺页（如编辑器）交由内部控制 -->
     <div v-if="flush" class="flex-1 min-h-0 flex flex-col overflow-hidden">
       <slot />
     </div>

@@ -41,7 +41,6 @@ async function approveComment(id: string) {
     </template>
 
     <div class="space-y-6">
-      <!-- 4 张双层虚线统计卡片 -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
         <NuxtLink to="/admin/posts">
           <CommonDashedCard variant="post" class="p-5">
@@ -77,7 +76,7 @@ async function approveComment(id: string) {
         <NuxtLink to="/admin/media">
           <CommonDashedCard variant="post" class="p-5">
             <div class="flex items-center justify-between text-neutral-500 dark:text-neutral-400">
-              <span class="text-xs">R2 媒体文件</span>
+              <span class="text-xs">媒体文件</span>
               <Icon name="ri:image-2-line" class="size-4" />
             </div>
             <p class="mt-2 text-3xl font-bold">{{ data?.counts.media ?? 0 }}</p>
@@ -93,11 +92,10 @@ async function approveComment(id: string) {
             <Icon name="ri:eye-line" class="size-4" />
           </div>
           <p class="mt-2 text-3xl font-bold">{{ data?.counts.views ?? 0 }}</p>
-          <p class="mt-1 text-xs text-neutral-500">PostgreSQL + CF Workers</p>
+          <p class="mt-1 text-xs text-neutral-500">累计浏览量</p>
         </CommonDashedCard>
       </div>
 
-      <!-- 最近草稿 + 待审核评论 -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="admin-card p-5">
           <div class="flex items-center justify-between mb-4">

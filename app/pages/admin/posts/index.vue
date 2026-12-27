@@ -35,7 +35,6 @@ async function removePost(post: PostListItem) {
     </template>
 
     <div class="space-y-5">
-      <!-- 筛选与搜索 -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="inline-flex items-center gap-1.5">
           <button
@@ -72,7 +71,6 @@ async function removePost(post: PostListItem) {
         </form>
       </div>
 
-      <!-- 文章列表 -->
       <div class="space-y-3">
         <div
           v-for="post in data?.posts || []"

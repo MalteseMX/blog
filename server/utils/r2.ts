@@ -64,12 +64,6 @@ export function generateMediaKey(originalFilename: string): string {
 
 const LOCAL_MEDIA_ROOT = join(process.cwd(), '.data', 'media')
 
-/**
- * 存储优先级：
- * 1. Cloudflare Workers R2 Binding (env.R2)
- * 2. S3 兼容存储（本地 Docker RustFS 或外部 S3/R2 HTTP API）
- * 3. 本地磁盘兜底 (.data/media/)
- */
 export async function putMediaObject(
   event: H3Event,
   key: string,
@@ -131,7 +125,7 @@ export async function getMediaObject(
       const metaRaw = await readFile(`${targetPath}.meta.json`, 'utf8')
       contentType = JSON.parse(metaRaw).contentType || contentType
     } catch {
-      // 元数据文件缺失时回退默认 Content-Type
+      // ignore
     }
     return { body: buf, contentType }
   } catch {
@@ -155,11 +149,7 @@ export async function deleteMediaObject(event: H3Event, key: string): Promise<vo
     return
   }
 
-  try {
-    const targetPath = join(LOCAL_MEDIA_ROOT, cleanKey)
-    await unlink(targetPath).catch(() => {})
-    await unlink(`${targetPath}.meta.json`).catch(() => {})
-  } catch {
-    // 忽略本地文件不存在的情况
-  }
+  const targetPath = join(LOCAL_MEDIA_ROOT, cleanKey)
+  await unlink(targetPath).catch(() => {})
+  await unlink(`${targetPath}.meta.json`).catch(() => {})
 }

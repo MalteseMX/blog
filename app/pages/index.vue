@@ -18,7 +18,6 @@ useHead(() => ({
 
 <template>
   <div>
-    <!-- 未初始化提示横幅 -->
     <div v-if="site && !site.initialized" class="relative z-20 max-w-4xl mx-auto mt-6 px-7 lg:px-0">
       <div
         class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-dashed border-neutral-400 dark:border-neutral-600 bg-neutral-50/80 dark:bg-neutral-900/60 text-sm"
@@ -37,7 +36,6 @@ useHead(() => ({
       </div>
     </div>
 
-    <!-- Hero 首屏 -->
     <section class="relative z-20 w-full max-w-4xl mx-auto mt-14 px-7 md:mt-24 lg:px-0">
       <div class="flex flex-col items-center md:flex-row">
         <div class="relative w-full md:w-1/2">
@@ -55,7 +53,6 @@ useHead(() => ({
             {{ site?.settings.heroBio }}
           </p>
 
-          <!-- 社交图标（统一 Remix Icon） -->
           <div v-if="site?.settings.socials?.length" class="flex flex-wrap items-center gap-5 mt-6">
             <a
               v-for="social in site.settings.socials"
@@ -95,10 +92,8 @@ useHead(() => ({
       </div>
     </section>
 
-    <!-- 分隔符：文章 -->
     <CommonSectionSeparator title="我写的文章" />
 
-    <!-- 文章板块 -->
     <section class="max-w-4xl mx-auto px-7 lg:px-0">
       <h2
         class="text-2xl font-bold leading-10 tracking-tight text-neutral-900 dark:text-neutral-100"
@@ -106,7 +101,6 @@ useHead(() => ({
         文章
       </h2>
 
-      <!-- 分类内联统计 -->
       <p
         v-if="site?.categories?.length"
         class="mb-2 mt-2 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed"
@@ -123,7 +117,6 @@ useHead(() => ({
         </template>
       </p>
 
-      <!-- 标签内联统计 -->
       <p
         v-if="site?.tags?.length"
         class="mb-6 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed"
@@ -140,7 +133,6 @@ useHead(() => ({
         </template>
       </p>
 
-      <!-- 文章列表 -->
       <div class="w-full max-w-4xl mx-auto my-7 space-y-6">
         <BlogPostCard v-for="post in postsRes?.posts || []" :key="post.id" :post="post" />
 
@@ -162,7 +154,6 @@ useHead(() => ({
       </div>
     </section>
 
-    <!-- 项目板块 -->
     <template v-if="projectsRes?.projects?.length">
       <CommonSectionSeparator title="我做的项目" />
 

@@ -49,7 +49,6 @@ async function deleteTag(tag: TagSummary) {
 <template>
   <AdminWorkspace title="分类与标签" description="管理文章分类，标签可在写文章时直接回车新建">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- 新建分类 -->
       <form
         class="lg:col-span-5 lg:sticky lg:top-0 admin-card p-5 space-y-4"
         @submit.prevent="createCategory"
@@ -80,7 +79,6 @@ async function deleteTag(tag: TagSummary) {
         </button>
       </form>
 
-      <!-- 分类与标签列表 -->
       <div class="lg:col-span-7 space-y-6">
         <div class="admin-card p-5">
           <h2 class="text-sm font-semibold mb-3">全部分类 ({{ data?.categories?.length || 0 }})</h2>

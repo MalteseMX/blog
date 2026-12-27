@@ -46,7 +46,6 @@ export default defineEventHandler(async (event) => {
 
   const data = parsed.data
 
-  // 蜜罐拦截：静默返回成功防止机器人重试
   if (data.websiteHp && data.websiteHp.trim().length > 0) {
     return { status: 'pending', message: '评论已提交' }
   }
@@ -55,7 +54,6 @@ export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event)
   const ip = getClientIp(event)
 
-  // 可选 Cloudflare Turnstile 验证（未登录访客且配置了密钥时启用）
   if (!admin && config.turnstileSecretKey) {
     if (!data.turnstileToken) {
       throw createError({ statusCode: 400, statusMessage: '请先完成人机验证' })
@@ -94,7 +92,6 @@ export default defineEventHandler(async (event) => {
       throw createError({ statusCode: 404, statusMessage: '文章不存在' })
     }
 
-    // 非管理员 30 秒频控
     if (!admin) {
       const thirtySecondsAgo = new Date(Date.now() - 30_000)
       const [recent] = await db

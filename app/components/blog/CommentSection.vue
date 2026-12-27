@@ -48,7 +48,7 @@ onMounted(() => {
       form.authorUrl = parsed.authorUrl || ''
     }
   } catch {
-    // 忽略损坏的本地缓存
+    // ignore
   }
 })
 
@@ -143,12 +143,10 @@ async function submitComment() {
       </h2>
     </div>
 
-    <!-- 评论输入卡片 -->
     <form
       class="p-5 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-white/80 dark:bg-neutral-950/80 space-y-4"
       @submit.prevent="submitComment"
     >
-      <!-- 回复提示 -->
       <div
         v-if="replyTarget"
         class="flex items-center justify-between px-3 py-2 text-xs rounded-xl bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300"
@@ -166,7 +164,6 @@ async function submitComment() {
         </button>
       </div>
 
-      <!-- 访客信息（博主已登录时显示身份提示） -->
       <div
         v-if="loggedIn"
         class="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400"
@@ -200,7 +197,6 @@ async function submitComment() {
         />
       </div>
 
-      <!-- 蜜罐隐藏字段 -->
       <input
         v-model="form.websiteHp"
         type="text"
@@ -210,7 +206,6 @@ async function submitComment() {
         aria-hidden="true"
       />
 
-      <!-- 编辑/预览切换 -->
       <div>
         <div class="flex items-center justify-between mb-2">
           <div class="inline-flex items-center gap-1 text-xs">
@@ -284,7 +279,6 @@ async function submitComment() {
       </div>
     </form>
 
-    <!-- 评论列表 -->
     <div
       v-if="data?.comments?.length"
       class="mt-8 divide-y divide-dashed divide-neutral-200 dark:divide-neutral-800"

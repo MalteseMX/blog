@@ -107,9 +107,6 @@ const SCHEMA_STATEMENTS = [
   `CREATE INDEX IF NOT EXISTS "comments_ip_created_idx" ON "comments" ("ip_hash", "created_at")`
 ]
 
-/**
- * 幂等自动建表：让一键部署到 Cloudflare Workers 的全新 PostgreSQL 无需手动跑 drizzle-kit push
- */
 export async function ensureDatabaseSchema(db: Database): Promise<void> {
   for (const stmt of SCHEMA_STATEMENTS) {
     await db.execute(sql.raw(stmt))

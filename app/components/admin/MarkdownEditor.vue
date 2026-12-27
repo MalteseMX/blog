@@ -84,7 +84,6 @@ function handleEditorClick(event: MouseEvent) {
     return
   }
   if (!target.src) return
-  // 忽略 Vditor 表情图与加载占位图标
   if (target.closest('.vditor-hint') || target.src.includes('/images/emoji/')) return
 
   const container =
@@ -112,9 +111,7 @@ onMounted(async () => {
     value: props.modelValue || '',
     height: props.fillHeight ? '100%' : 560,
     minHeight: props.fillHeight ? 320 : 460,
-    placeholder:
-      props.placeholder ||
-      'Typora 风格即时渲染：任意位置输入 **粗体**、*斜体*、## 标题、```ts 代码块、![说明](url) 图片即可实时生效，支持粘贴或拖拽图片直传 R2...',
+    placeholder: props.placeholder || '开始写作...',
     theme: dark ? 'dark' : 'classic',
     cache: {
       enable: false
@@ -183,7 +180,7 @@ onMounted(async () => {
       handler: async (files: File[]) => {
         const images = files.filter((f) => f.type.startsWith('image/'))
         if (!images.length) return '仅支持上传图片文件'
-        vditor?.tip('正在上传图片至 R2...', 0)
+        vditor?.tip('正在上传图片...', 0)
         try {
           for (const file of images) {
             const uploaded = await uploadFile(file)
@@ -223,7 +220,6 @@ onMounted(async () => {
         vditor.setValue(props.modelValue, true)
       }
 
-      // 监听代码块展开/收起与选区变化，在点击进入编辑态时实时高亮代码
       const irEl = hostEl.value?.querySelector('.vditor-ir')
       if (irEl) {
         observer = new MutationObserver(() => scheduleCodeHighlight())
@@ -286,7 +282,6 @@ onBeforeUnmount(() => {
         : 'rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-700'
     "
   >
-    <!-- Vditor 主挂载容器（内部固定工具栏 + 独立滚动内容区） -->
     <div
       class="relative flex-1 min-h-0 flex flex-col"
       :class="fillHeight ? 'h-full' : ''"
@@ -303,7 +298,6 @@ onBeforeUnmount(() => {
       <div ref="hostEl" class="flex-1 min-h-0 w-full" />
     </div>
 
-    <!-- 底部极简状态条（固定不随正文滚动） -->
     <div
       class="flex-shrink-0 flex items-center justify-between px-4 sm:px-6 py-1.5 text-xs border-t border-dashed border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400 bg-neutral-50/50 dark:bg-neutral-900/30"
     >
@@ -312,9 +306,7 @@ onBeforeUnmount(() => {
         <span>预计阅读 {{ readingMinutes }} 分钟</span>
         <span v-if="uploadError" class="text-red-500">{{ uploadError }}</span>
       </div>
-      <span class="hidden sm:inline">
-        Ctrl+S 保存 · 支持粘贴 / 拖拽图片直传 R2 · 点击图片 PhotoSwipe 预览
-      </span>
+      <span class="hidden sm:inline">Ctrl+S 保存 · 支持粘贴或拖拽上传图片</span>
     </div>
   </div>
 </template>

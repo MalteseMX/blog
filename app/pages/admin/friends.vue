@@ -99,7 +99,7 @@ async function removeFriend(f: FriendItem) {
         />
 
         <div class="space-y-1.5">
-          <label class="block text-xs text-neutral-500">头像（R2 上传或填外链）</label>
+          <label class="block text-xs text-neutral-500">头像（上传或填外链）</label>
           <AdminImageUploader v-model="form.avatarUrl" label="上传头像" aspect="square" />
         </div>
 

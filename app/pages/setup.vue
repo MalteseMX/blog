@@ -65,9 +65,7 @@ async function onSubmit() {
         >
           <p class="font-semibold">数据库连接失败</p>
           <p>{{ status.dbError }}</p>
-          <p class="text-neutral-500">
-            请先配置 DATABASE_URL 环境变量并执行 pnpm db:push 初始化表结构。
-          </p>
+          <p class="text-neutral-500">请检查 DATABASE_URL 环境变量或 Hyperdrive 数据库绑定配置。</p>
         </div>
 
         <form class="space-y-4" @submit.prevent="onSubmit">

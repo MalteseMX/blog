@@ -1,8 +1,3 @@
-/**
- * 零外部依赖的 Web Crypto AWS Signature V4 S3 客户端
- * 兼容 RustFS、Cloudflare R2 S3 API、AWS S3 等，完全支持 Node.js 与 Cloudflare Workers
- */
-
 export interface S3Config {
   endpoint: string
   region: string

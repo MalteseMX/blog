@@ -55,7 +55,7 @@ async function saveSettings() {
   <AdminWorkspace
     as="form"
     title="站点设置"
-    description="自定义首页 Hero、社交图标（Remix Icon）、评论审核策略与关于页内容"
+    description="自定义首页展示、社交链接、评论审核策略与关于页内容"
     @submit="saveSettings"
   >
     <template #actions>
@@ -82,9 +82,8 @@ async function saveSettings() {
       </p>
       <p v-if="errorMsg" class="text-xs text-red-500 sm:hidden">{{ errorMsg }}</p>
 
-      <!-- 基础与 Hero -->
       <div class="admin-card p-6 space-y-4">
-        <h2 class="text-sm font-semibold">基础信息 & 首页 Hero</h2>
+        <h2 class="text-sm font-semibold">基础信息与首页展示</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-1.5">
             <label class="block text-xs text-neutral-500">站点名称（导航 Logo 文案）</label>
@@ -103,11 +102,11 @@ async function saveSettings() {
             <textarea v-model="form.heroBio" rows="3" class="admin-input" />
           </div>
           <div class="space-y-1.5">
-            <label class="block text-xs text-neutral-500">首页右侧方形头像（R2）</label>
+            <label class="block text-xs text-neutral-500">首页头像</label>
             <AdminImageUploader v-model="form.heroAvatar" label="上传头像" aspect="square" />
           </div>
           <div class="space-y-1.5">
-            <label class="block text-xs text-neutral-500">站点小图标 Logo（R2）</label>
+            <label class="block text-xs text-neutral-500">站点 Logo</label>
             <AdminImageUploader v-model="form.logoUrl" label="上传 Logo" aspect="square" />
           </div>
           <div class="space-y-1.5">
@@ -137,7 +136,6 @@ async function saveSettings() {
         </label>
       </div>
 
-      <!-- 社交链接（Remix Icon） -->
       <div class="admin-card p-6 space-y-4">
         <div class="flex items-center justify-between">
           <div>
@@ -186,7 +184,6 @@ async function saveSettings() {
         </div>
       </div>
 
-      <!-- 关于页编辑器 -->
       <div class="space-y-2">
         <h2 class="text-sm font-semibold">「关于」页面内容</h2>
         <AdminMarkdownEditor

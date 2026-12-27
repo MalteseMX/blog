@@ -108,7 +108,7 @@ async function removeProject(p: ProjectItem) {
         />
 
         <div class="space-y-1.5">
-          <label class="block text-xs text-neutral-500">16:9 封面图（R2）</label>
+          <label class="block text-xs text-neutral-500">16:9 封面图</label>
           <AdminImageUploader v-model="form.coverUrl" label="上传封面" aspect="video" />
         </div>
 

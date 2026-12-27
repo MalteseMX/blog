@@ -32,11 +32,6 @@ function resolveImageDimensions(img: HTMLImageElement): Promise<{ width: number;
   })
 }
 
-/**
- * 统一的 PhotoSwipe v5 图片灯箱预览：
- * - 自动收集容器内全部图片组成可左右切换的图集
- * - 保留缩略图展开/收起缩放动效、双指/滚轮缩放、拖拽关闭与键盘导航
- */
 export function usePhotoSwipe() {
   let activeInstance: PhotoSwipeCore | null = null
 
@@ -78,7 +73,6 @@ export function usePhotoSwipe() {
       paddingFn: () => ({ top: 36, bottom: 48, left: 24, right: 24 })
     })
 
-    // 若图片带有 alt 说明，在底部展示极简图注
     pswp.on('uiRegister', () => {
       pswp.ui?.registerElement({
         name: 'custom-caption',

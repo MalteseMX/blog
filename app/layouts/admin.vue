@@ -13,7 +13,7 @@ const menu = [
   { label: '分类与标签', to: '/admin/taxonomy', icon: 'ri:price-tag-3-line' },
   { label: '项目', to: '/admin/projects', icon: 'ri:code-box-line' },
   { label: '友邻', to: '/admin/friends', icon: 'ri:links-line' },
-  { label: 'R2 媒体库', to: '/admin/media', icon: 'ri:image-2-line' },
+  { label: '媒体库', to: '/admin/media', icon: 'ri:image-2-line' },
   { label: '站点设置', to: '/admin/settings', icon: 'ri:settings-3-line' }
 ]
 
@@ -40,14 +40,12 @@ async function handleLogout() {
   <div
     class="relative flex h-screen overflow-hidden bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100"
   >
-    <!-- 移动端侧边栏遮罩 -->
     <div
       v-if="sidebarOpen"
       class="fixed inset-0 z-40 bg-black/20 dark:bg-black/50 backdrop-blur-[2px] lg:hidden"
       @click="sidebarOpen = false"
     />
 
-    <!-- 左侧虚线极简侧边栏（桌面端永远固定不动，顶栏高度 h-14 与所有工作区顶栏像素对齐） -->
     <aside
       class="fixed lg:static top-0 left-0 z-50 flex flex-col flex-shrink-0 w-60 h-screen border-r border-dashed border-neutral-300 dark:border-neutral-800 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-xl transition-transform duration-200 lg:translate-x-0"
       :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
@@ -70,7 +68,6 @@ async function handleLogout() {
         </span>
       </div>
 
-      <!-- 快速写作按钮 -->
       <div class="px-4 pt-4 pb-2 flex-shrink-0">
         <NuxtLink
           to="/admin/posts/new"
@@ -81,7 +78,6 @@ async function handleLogout() {
         </NuxtLink>
       </div>
 
-      <!-- 导航菜单 -->
       <nav class="flex-1 overflow-y-auto thin-scrollbar px-3 py-3 space-y-1">
         <NuxtLink
           v-for="item in menu"
@@ -99,7 +95,6 @@ async function handleLogout() {
         </NuxtLink>
       </nav>
 
-      <!-- 底部操作 -->
       <div
         class="p-4 border-t border-dashed border-neutral-200 dark:border-neutral-800 space-y-3 flex-shrink-0"
       >
@@ -129,7 +124,6 @@ async function handleLogout() {
       </div>
     </aside>
 
-    <!-- 右侧主工作区容器（由每个页面通过 AdminWorkspace 提供统一 h-14 顶栏 + 独立滚动内容区） -->
     <main class="flex-1 min-w-0 h-screen flex flex-col overflow-hidden">
       <slot />
     </main>

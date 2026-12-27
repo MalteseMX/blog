@@ -67,7 +67,7 @@ async function onFileChange(event: Event) {
       <input
         :value="modelValue"
         type="text"
-        placeholder="图片 URL 或点击右侧上传到 R2"
+        placeholder="图片 URL 或点击右侧上传"
         class="flex-1 min-w-0 px-3 py-2 text-xs rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-transparent outline-none focus:border-neutral-500"
         @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
       />

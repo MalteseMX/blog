@@ -12,7 +12,6 @@ const { openFromContainer } = usePhotoSwipe()
 async function handleArticleClick(event: MouseEvent) {
   const target = event.target as HTMLElement | null
 
-  // 1. 代码块复制按钮
   const btn = target?.closest<HTMLButtonElement>('[data-copy-code]')
   if (btn) {
     const wrapper = btn.closest('[data-code-block]')
@@ -30,12 +29,11 @@ async function handleArticleClick(event: MouseEvent) {
         delete btn.dataset.copied
       }, 1500)
     } catch {
-      // 忽略剪贴板权限拒绝
+      // ignore
     }
     return
   }
 
-  // 2. 正文图片 -> PhotoSwipe 真实缩放灯箱预览（支持图集切换、滚轮/手势缩放）
   if (target instanceof HTMLImageElement && target.src && articleRef.value) {
     event.preventDefault()
     await openFromContainer(articleRef.value, target)
@@ -44,7 +42,6 @@ async function handleArticleClick(event: MouseEvent) {
 </script>
 
 <template>
-  <!-- 宽屏采用对称三列网格：中列文章严格居中，右列紧贴文章外侧展示粘性章节目录 -->
   <div
     class="relative z-30 w-full mt-10 xl:grid xl:grid-cols-[1fr_minmax(0,56rem)_1fr] xl:items-start"
   >
@@ -54,7 +51,6 @@ async function handleArticleClick(event: MouseEvent) {
       <div
         class="relative pb-1 bg-white dark:bg-neutral-950 md:rounded-t-2xl text-neutral-900 dark:text-neutral-100"
       >
-        <!-- 顶部圆角 + 左右 1px 竖向渐隐边框 -->
         <div
           class="relative flex flex-col px-7 pt-8 border-t border-b-0 md:border-r md:border-l md:pt-16 lg:px-0 justify-stretch md:rounded-t-2xl border-neutral-200 dark:border-neutral-800"
         >
@@ -78,7 +74,6 @@ async function handleArticleClick(event: MouseEvent) {
             <slot name="meta" />
           </div>
 
-          <!-- 窄屏（< xl）使用文首折叠目录；宽屏（xl+）使用文章右侧粘性目录 -->
           <div v-if="toc?.length" class="xl:hidden">
             <BlogArticleToc :toc="toc" mode="inline" />
           </div>
@@ -101,7 +96,6 @@ async function handleArticleClick(event: MouseEvent) {
       </div>
     </div>
 
-    <!-- 宽屏右侧栏：紧贴文章卡片右边框外侧，滚动平滑吸顶，不飘到屏幕最右边缘也不遮挡正文 -->
     <div class="hidden xl:block sticky top-24 self-start pl-5 pr-3 2xl:pl-8 pt-10 min-w-0">
       <BlogArticleToc v-if="toc?.length" :toc="toc" mode="sidebar" />
     </div>

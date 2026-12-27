@@ -81,7 +81,6 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <!-- 窄屏文首折叠目录 -->
   <div v-if="toc.length && mode === 'inline'" class="w-full max-w-2xl mx-auto mb-10">
     <details
       class="group border border-dashed border-neutral-300 dark:border-neutral-800 rounded-xl"
@@ -125,7 +124,6 @@ onUnmounted(() => {
     </details>
   </div>
 
-  <!-- 宽屏文章外侧粘性目录：常驻可读，紧贴文章右边缘 -->
   <aside
     v-else-if="toc.length && mode === 'sidebar'"
     class="w-full max-w-[232px]"

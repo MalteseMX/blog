@@ -39,7 +39,7 @@ async function copyText(id: string, text: string) {
 }
 
 async function removeMedia(item: MediaItem) {
-  if (!window.confirm(`确定从 Cloudflare R2 和数据库中删除「${item.filename}」吗？`)) return
+  if (!window.confirm(`确定删除「${item.filename}」吗？`)) return
   await $fetch(`/api/admin/media/${item.id}`, { method: 'DELETE' })
   await refresh()
 }
@@ -52,7 +52,7 @@ function formatSize(bytes: number) {
 </script>
 
 <template>
-  <AdminWorkspace title="R2 媒体库" description="管理存储在 Cloudflare R2 中的图片与资源">
+  <AdminWorkspace title="媒体库" description="管理已上传的图片与媒体资源">
     <template #actions>
       <input
         ref="fileInput"
@@ -73,7 +73,7 @@ function formatSize(bytes: number) {
           class="size-3.5"
           :class="uploading ? 'animate-spin' : ''"
         />
-        <span>{{ uploading ? '上传中...' : '上传图片到 R2' }}</span>
+        <span>{{ uploading ? '上传中...' : '上传图片' }}</span>
       </button>
     </template>
 

@@ -29,11 +29,7 @@ function resolveConnectionString(event?: H3Event): { url: string; isCloudflare: 
   return { url, isCloudflare }
 }
 
-/**
- * Cloudflare Workers 安全的数据库执行器：
- * - 本地开发：复用连接池单例
- * - Workers 生产：单请求短连接并在请求结束时关闭（配合 Hyperdrive 自动复用连接池）
- */
+// 本地复用连接池单例；Cloudflare Workers 单请求短连接并在请求结束时关闭
 export async function withDb<T>(
   event: H3Event | undefined,
   fn: (db: Database) => Promise<T>

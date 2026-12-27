@@ -7,7 +7,6 @@ const props = defineProps<{
 
 const router = useRouter()
 
-// 右侧文章属性栏默认收起，给编辑区留足宽阔空间；点击顶栏「文章属性」随时固定展开
 const settingsOpen = ref(false)
 
 const { data: tax } = await useAsyncData('admin-taxonomy-editor', () =>
@@ -211,20 +210,17 @@ onUnmounted(() => {
       加载中...
     </div>
 
-    <!-- 主工作区：全高 Vditor 编辑器 + 右侧按需展开的固定属性栏 -->
     <div v-else class="relative flex-1 min-h-0 flex overflow-hidden">
       <div class="flex-1 min-w-0 min-h-0 flex flex-col">
         <AdminMarkdownEditor v-model="form.contentMd" fill-height borderless />
       </div>
 
-      <!-- 中小屏右侧抽屉遮罩 -->
       <div
         v-if="settingsOpen"
         class="fixed inset-0 z-30 bg-black/20 dark:bg-black/50 backdrop-blur-[2px] xl:hidden"
         @click="settingsOpen = false"
       />
 
-      <!-- 右侧：文章属性面板（默认隐藏；展开时固定不随正文滚走，内容过高仅面板内部滚动） -->
       <aside
         v-if="settingsOpen"
         class="fixed xl:static top-14 xl:top-0 right-0 bottom-0 z-40 w-80 max-w-[85vw] xl:w-[320px] flex-shrink-0 h-[calc(100vh-3.5rem)] xl:h-full overflow-y-auto thin-scrollbar border-l border-dashed border-neutral-300 dark:border-neutral-800 bg-white dark:bg-neutral-950 shadow-2xl xl:shadow-none"
@@ -259,7 +255,7 @@ onUnmounted(() => {
 
           <div class="space-y-1.5">
             <label class="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
-              封面图（R2）
+              封面图
             </label>
             <AdminImageUploader v-model="form.coverUrl" label="上传封面" aspect="square" />
           </div>

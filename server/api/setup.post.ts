@@ -32,25 +32,7 @@ export default defineEventHandler(async (event) => {
 
 欢迎来到 **${data.siteName}**！这是你的第一篇文章，由初始化向导自动生成。
 
-你可以在后台的 **Markdown 可视化编辑器** 中随时修改或删除它，支持：
-
-- 所见即所得实时编辑与纯 Markdown 源码双向切换
-- 拖拽或粘贴截图直接上传至 Cloudflare R2
-- 代码高亮（Shiki 明暗双主题）与右侧极简粘性章节目录
-- 原生自建评论系统（支持楼中楼、Markdown 预览与博主徽章）
-
-\`\`\`ts
-export const blog = {
-  framework: 'Nuxt 4',
-  runtime: 'Cloudflare Workers',
-  database: 'PostgreSQL + Drizzle ORM',
-  storage: 'Cloudflare R2'
-}
-\`\`\`
-
-### 开始创作
-
-点击右上角或访问 \`/admin\` 进入管理后台，自定义站点信息、添加项目与友邻，开始写下你的第一篇记录吧。`
+你可以在后台（\`/admin\`）随时修改或删除它，自定义站点信息、管理项目与友邻，开始写下你的第一篇记录。`
 
   const compiled = await compilePostMarkdown(welcomeMd)
 

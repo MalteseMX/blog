@@ -20,7 +20,6 @@ function formatTime(iso: string) {
 <template>
   <div class="py-4" :class="isReply ? 'py-3' : ''">
     <div class="flex items-start gap-3">
-      <!-- 头像 -->
       <div class="flex-shrink-0">
         <div
           class="rounded-full border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 flex items-center justify-center font-semibold text-neutral-600 dark:text-neutral-300 select-none overflow-hidden"
@@ -31,7 +30,6 @@ function formatTime(iso: string) {
       </div>
 
       <div class="flex-1 min-w-0">
-        <!-- 头部信息 -->
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <a
             v-if="comment.authorUrl"
@@ -68,13 +66,11 @@ function formatTime(iso: string) {
           </button>
         </div>
 
-        <!-- 评论正文 -->
         <div
           class="mt-2 prose prose-sm max-w-none dark:prose-invert prose-p:my-1.5 prose-a:underline prose-a:decoration-dashed prose-a:underline-offset-4 text-neutral-700 dark:text-neutral-300 break-words"
           v-html="comment.contentHtml"
         />
 
-        <!-- 楼中楼回复 -->
         <div
           v-if="comment.replies?.length"
           class="mt-3 pl-4 border-l border-dashed border-neutral-300 dark:border-neutral-700 divide-y divide-dashed divide-neutral-200 dark:divide-neutral-800"

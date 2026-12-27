@@ -173,7 +173,6 @@ async function submitAdminReply(comment: AdminCommentRow) {
             </button>
           </div>
 
-          <!-- 快捷回复框 -->
           <div
             v-if="replyingId === c.id"
             class="pt-3 border-t border-dashed border-neutral-200 dark:border-neutral-800 space-y-2"

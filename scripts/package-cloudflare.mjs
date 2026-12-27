@@ -1,12 +1,6 @@
 import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-/**
- * 打包可直接拖入 dash.cloudflare.com（Workers & Pages -> Pages -> Use direct upload）的根目录结构：
- * - _worker.js/（由 NITRO_PRESET=cloudflare-pages 生成）
- * - _routes.json、_headers、_redirects
- * - _nuxt/、favicon.svg、robots.txt 等静态资源
- */
 const root = process.cwd()
 const candidates = [resolve(root, 'dist'), resolve(root, '.output/public')]
 const sourceDir = candidates.find((dir) => existsSync(resolve(dir, '_worker.js')))

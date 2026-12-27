@@ -13,7 +13,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
         return navigateTo('/setup')
       }
     } catch {
-      // 数据库未就绪时回退到登录页
+      // ignore
     }
     return navigateTo('/admin/login')
   }

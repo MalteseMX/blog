@@ -60,7 +60,6 @@ export async function compilePostMarkdown(markdown: string): Promise<{
   const slugCount = new Map<string, number>()
   const highlighter = await getHighlighter()
 
-  // Pre-collect code blocks and highlight asynchronously with on-demand Shiki language loading
   const codeBlocks: Array<{ token: string; text: string; lang: string }> = []
 
   const marked = new Marked({
@@ -144,10 +143,6 @@ function sanitizeUrl(url: string): string {
   return trimmed
 }
 
-/**
- * 评论区严格安全 Markdown 渲染：
- * 禁用一切原始 HTML 注入，仅渲染安全子集
- */
 export async function renderCommentMarkdown(markdown: string): Promise<string> {
   const escapedInput = escapeHtml(markdown.trim())
   const commentMarked = new Marked({

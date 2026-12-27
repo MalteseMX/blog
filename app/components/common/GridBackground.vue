@@ -2,7 +2,6 @@
   <div
     class="pointer-events-none absolute top-0 left-0 right-0 -z-10 h-[260px] sm:h-[340px] md:h-[420px] xl:h-[528px] overflow-hidden select-none"
   >
-    <!-- 左半区：虚线网格 + 向右下淡出 -->
     <div class="absolute top-0 left-0 w-1/2 h-full">
       <svg
         class="w-full h-full text-neutral-300 dark:text-neutral-700"
@@ -29,7 +28,6 @@
       />
     </div>
 
-    <!-- 右半区：虚线网格 + 向左下淡出 -->
     <div class="absolute top-0 right-0 w-1/2 h-full">
       <svg
         class="w-full h-full text-neutral-300 dark:text-neutral-700"
