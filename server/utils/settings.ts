@@ -9,6 +9,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   heroSlogan: '写代码是热爱，写到世界充满爱！',
   heroBio: '记录技术折腾、独立开发与生活碎片。',
   heroAvatar: '',
+  heroLayers: [],
   logoUrl: '',
   startDate: new Date().toISOString().slice(0, 10),
   footerCopyright: `© ${new Date().getFullYear()} Maltese · maltese.app`,

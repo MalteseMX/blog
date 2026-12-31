@@ -7,12 +7,19 @@ const { data } = await useAsyncData('admin-settings', () =>
   $fetch<{ settings: SiteSettingsData }>('/api/admin/settings')
 )
 
+const initialLayers = data.value?.settings.heroLayers?.length
+  ? JSON.parse(JSON.stringify(data.value.settings.heroLayers))
+  : data.value?.settings.heroAvatar
+    ? [{ url: data.value.settings.heroAvatar, depth: -0.4, overflow: false }]
+    : []
+
 const form = reactive<SiteSettingsData>({
   siteName: data.value?.settings.siteName || 'Maltese',
   heroTitle: data.value?.settings.heroTitle || 'Maltese',
   heroSlogan: data.value?.settings.heroSlogan || '',
   heroBio: data.value?.settings.heroBio || '',
   heroAvatar: data.value?.settings.heroAvatar || '',
+  heroLayers: initialLayers,
   logoUrl: data.value?.settings.logoUrl || '',
   startDate: data.value?.settings.startDate || '',
   footerCopyright: data.value?.settings.footerCopyright || '',
@@ -41,6 +48,16 @@ async function saveSettings() {
   savedMsg.value = ''
   errorMsg.value = ''
   try {
+    const cleanedLayers = form.heroLayers
+      .map((l) => ({
+        url: l.url.trim(),
+        depth: Number(l.depth) || 0,
+        overflow: Boolean(l.overflow)
+      }))
+      .filter((l) => Boolean(l.url))
+    form.heroLayers = cleanedLayers
+    form.heroAvatar = cleanedLayers[0]?.url || ''
+
     await $fetch('/api/admin/settings', { method: 'PUT', body: form })
     await refreshNuxtData('site-meta')
     savedMsg.value = '站点设置已保存并立即生效'
@@ -103,10 +120,6 @@ async function saveSettings() {
             <textarea v-model="form.heroBio" rows="3" class="admin-input" />
           </div>
           <div class="space-y-1.5">
-            <label class="block text-xs text-neutral-500">首页头像</label>
-            <AdminImageUploader v-model="form.heroAvatar" label="上传头像" aspect="square" />
-          </div>
-          <div class="space-y-1.5">
             <label class="block text-xs text-neutral-500">站点 Logo</label>
             <AdminImageUploader v-model="form.logoUrl" label="上传 Logo" aspect="square" />
           </div>
@@ -142,6 +155,8 @@ async function saveSettings() {
           />
         </label>
       </div>
+
+      <AdminHeroLayersEditor v-model="form.heroLayers" :alt="form.heroTitle" />
 
       <div class="admin-card p-6 space-y-4">
         <div class="flex items-center justify-between">

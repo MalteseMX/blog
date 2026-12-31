@@ -10,6 +10,16 @@ const settingsSchema = z.object({
   heroSlogan: z.string().trim().max(200),
   heroBio: z.string().trim().max(1000),
   heroAvatar: z.string().trim().max(500).default(''),
+  heroLayers: z
+    .array(
+      z.object({
+        url: z.string().trim().min(1).max(500),
+        depth: z.number().min(-3).max(4).default(1),
+        overflow: z.boolean().optional().default(false)
+      })
+    )
+    .max(10)
+    .default([]),
   logoUrl: z.string().trim().max(500).default(''),
   startDate: z.string().trim().max(30),
   footerCopyright: z.string().trim().max(200),

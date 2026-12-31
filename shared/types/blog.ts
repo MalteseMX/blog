@@ -10,12 +10,19 @@ export interface SocialLink {
   url: string
 }
 
+export interface HeroAvatarLayer {
+  url: string
+  depth: number
+  overflow?: boolean
+}
+
 export interface SiteSettingsData {
   siteName: string
   heroTitle: string
   heroSlogan: string
   heroBio: string
   heroAvatar: string
+  heroLayers: HeroAvatarLayer[]
   logoUrl: string
   startDate: string
   footerCopyright: string

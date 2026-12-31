@@ -72,22 +72,11 @@ useHead(() => ({
         <div
           class="relative justify-end w-full mt-10 md:flex md:pl-10 md:w-1/2 md:mt-0 md:translate-y-4 xl:translate-y-0"
         >
-          <div class="relative z-30 w-full max-w-72 md:max-w-80 mx-auto md:mx-0">
-            <img
-              v-if="site?.settings.heroAvatar"
-              :src="site.settings.heroAvatar"
-              :alt="site.settings.heroTitle"
-              decoding="async"
-              class="w-full h-full mx-auto rounded-3xl object-cover aspect-square border border-neutral-200/70 dark:border-neutral-800 shadow-sm"
-            />
-            <div
-              v-else
-              class="w-full aspect-square rounded-3xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-neutral-50/70 dark:bg-neutral-900/50 flex flex-col items-center justify-center gap-3 text-neutral-400 dark:text-neutral-600"
-            >
-              <Icon name="ri:user-smile-line" class="size-16" />
-              <span class="text-xs tracking-wider">可在后台设置头像</span>
-            </div>
-          </div>
+          <BlogHeroAvatar
+            :layers="site?.settings.heroLayers"
+            :src="site?.settings.heroAvatar"
+            :alt="site?.settings.heroTitle || 'Maltese'"
+          />
         </div>
       </div>
     </section>
